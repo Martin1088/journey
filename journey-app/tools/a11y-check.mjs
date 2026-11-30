@@ -80,6 +80,9 @@ async function interact(page, path) {
     await page.fill('#q', 'git');
     await page.waitForTimeout(400);
   }
+  // Last, because the open submenu overlays the page: check it in its open state.
+  const sub = page.locator('.sub-toggle');
+  if (await sub.count()) await sub.click();
 }
 
 function report(label, violations) {

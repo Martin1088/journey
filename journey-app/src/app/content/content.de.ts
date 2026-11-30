@@ -142,6 +142,10 @@ befehl | less              # seitenweise, mit /suche
 befehl > ausgabe.txt 2>&1  # in Datei, dann im Editor lesen
 cd -                       # zurück ins vorige Verzeichnis`),
                 why('<strong>Warum:</strong> Eine Datei im Editor kann ich zeilenweise, mit Suche und in Ruhe lesen – eine scrollende Ausgabe nicht.'),
+                list(
+                  '<strong>NVDA:</strong> <kbd>NVDA</kbd>+<kbd>5</kbd> schaltet die automatische Ansage neuer Ausgabe aus und wieder ein. Bei langen Ausgaben ausschalten und danach gezielt mit dem Lesecursor lesen (<kbd>Umschalt</kbd>+<kbd>Ziffernblock 7</kbd> erste Zeile, <kbd>Ziffernblock 7</kbd> / <kbd>Ziffernblock 9</kbd> vorige / nächste Zeile).',
+                  '<strong>JAWS:</strong> <kbd>Einfg</kbd>+<kbd>S</kbd> wechselt das Bildschirm-Echo zwischen „Kein“, „Hervorgehoben“ und „Alles“. Mit „Hervorgehoben“ rauscht lange Ausgabe nicht mehr komplett vorbei; gelesen wird dann mit dem JAWS-Cursor.',
+                ),
               ],
             },
             {
@@ -157,6 +161,10 @@ Get-Content .\app.log -Tail 20
 Get-ChildItem | Out-File liste.txt   # in Datei lesen
 Get-Location | Set-Clipboard         # in die Zwischenablage`),
                 p('In der klassischen Eingabeaufforderung liefert <code>dir /b</code> nur die Namen.'),
+                list(
+                  '<strong>NVDA mit Laptop-Tastatur:</strong> <kbd>NVDA</kbd>+<kbd>Pfeil hoch</kbd> / <kbd>NVDA</kbd>+<kbd>Pfeil runter</kbd> vorige / nächste Zeile im Lesecursor, <kbd>NVDA</kbd>+<kbd>Umschalt</kbd>+<kbd>Punkt</kbd> aktuelle Zeile.',
+                  '<strong>JAWS:</strong> <kbd>Einfg</kbd>+<kbd>Ziffernblock Minus</kbd> holt den JAWS-Cursor an die Cursorposition, dann mit den Pfeiltasten durch die Ausgabe gehen; <kbd>Ziffernblock Plus</kbd> schaltet zurück zum PC-Cursor. Am Laptop ersetzt die Feststelltaste die Einfügen-Taste.',
+                ),
               ],
             },
             {
@@ -167,6 +175,9 @@ Get-Location | Set-Clipboard         # in die Zwischenablage`),
                 p('PSReadLine blendet beim Tippen graue Vorschläge aus dem Verlauf ein. Je nach Screenreader werden sie mitgelesen oder verwirren beim Korrigieren, weil nicht klar ist, was wirklich in der Zeile steht. Abschalten, und Vorschläge nur bei Bedarf mit <kbd>F8</kbd> (Verlauf passend zum Anfang der Zeile) holen:'),
                 code('Set-PSReadLineOption -PredictionSource None'),
                 p('Damit das dauerhaft gilt, die Zeile in dein Profil schreiben – <code>notepad $PROFILE</code> öffnet es.'),
+                list(
+                  '<strong>Prüfen, was wirklich in der Zeile steht:</strong> NVDA <kbd>NVDA</kbd>+<kbd>Pfeil hoch</kbd> (Laptop: <kbd>NVDA</kbd>+<kbd>L</kbd>), JAWS <kbd>Einfg</kbd>+<kbd>Pfeil hoch</kbd>. Ohne Vorschläge liest das genau den getippten Befehl.',
+                ),
               ],
             },
             {
@@ -182,6 +193,10 @@ wsl ls -1              # einzelnen Linux-Befehl aus PowerShell starten
 befehl | clip.exe      # Ausgabe aus WSL in die Windows-Zwischenablage
 explorer.exe .         # aktuellen WSL-Ordner im Explorer öffnen`),
                 p('Die Linux-Dateien erreichst du in Windows unter <code>\\\\wsl$</code>. Für die Arbeit an Projekten den Code im Linux-Dateisystem halten, nicht unter <code>/mnt/c</code> – das ist deutlich schneller.'),
+                list(
+                  '<strong>NVDA:</strong> <kbd>NVDA</kbd>+<kbd>C</kbd> liest die Zwischenablage vor – praktisch direkt nach <code>befehl | clip.exe</code>. Die Sprachausgabe-Anzeige (NVDA-Menü <kbd>NVDA</kbd>+<kbd>N</kbd>, Extras) zeigt alles Gesprochene als Text zum Nachlesen.',
+                  '<strong>JAWS:</strong> <kbd>Einfg</kbd>+<kbd>Leertaste</kbd>, dann <kbd>H</kbd> öffnet den Sprachverlauf mit den zuletzt gesprochenen Ausgaben – zum Nachlesen und Kopieren.',
+                ),
               ],
             },
             {
@@ -206,6 +221,10 @@ SELECT * FROM bewerbung LIMIT 3\G`),
                 p('Für Skripte und schnelle Zählungen ohne Rahmen und Kopfzeile:'),
                 code(`psql -d app -A -t -F ';' -c "SELECT status, count(*) FROM bewerbung GROUP BY status"`),
                 why('<strong>Warum:</strong> Immer zuerst <code>count(*)</code> oder <code>LIMIT</code> – tausend Zeilen anzuhören ist keine Datenanalyse. Probier den Unterschied in der Demo unten aus.'),
+                list(
+                  '<strong>Satzzeichen auf „Alle“:</strong> Sonst verschluckt die Sprachausgabe <code>*</code>, <code>;</code> oder Klammern. NVDA: <kbd>NVDA</kbd>+<kbd>P</kbd> so oft drücken, bis „alle“ angesagt wird. JAWS: <kbd>Einfg</kbd>+<kbd>V</kbd> öffnet die Schnelleinstellungen, dort „Interpunktion“ suchen und „Alle“ wählen.',
+                  '<strong>Einzelne Zeichen prüfen:</strong> NVDA <kbd>Ziffernblock 2</kbd>, JAWS <kbd>Ziffernblock 5</kbd> sagt das Zeichen unter dem Cursor; zweimal gedrückt kommt es buchstabiert – gut für <code>l</code> und <code>1</code> in Tabellennamen.',
+                ),
               ],
             },
             {
@@ -220,6 +239,9 @@ git --no-pager log --oneline -n 10
 git diff --stat
 git diff --word-diff   # zeigt, welches Wort sich geändert hat, nicht nur die Zeile`),
                 p('Wer den Pager gar nicht will: <code>git config --global core.pager cat</code>.'),
+                list(
+                  '<strong>NVDA und JAWS:</strong> Hängt die Sprachausgabe doch einmal in einem Pager, beendet <kbd>q</kbd> ihn. Für <code>--word-diff</code> die Satzzeichen auf „Alle“ stellen – erst dann werden die Markierungen <code>[-alt-]</code> und <code>{+neu+}</code> vorgelesen.',
+                ),
               ],
             },
             {
@@ -230,6 +252,47 @@ git diff --word-diff   # zeigt, welches Wort sich geändert hat, nicht nur die Z
                 p('<code>docker ps</code> liefert eine sehr breite Tabelle. Mit <code>--format</code> bekommst du genau die Felder, die du brauchst:'),
                 code(`docker ps --format '{{.Names}}: {{.Status}}'`),
                 p('Ergebnis zum Beispiel: <code>db: Up 2 hours</code> – eine Zeile pro Container, sofort verständlich.'),
+                list(
+                  '<strong>NVDA und JAWS:</strong> <kbd>Strg</kbd> stoppt die Sprache sofort – zum Beispiel, wenn <code>docker pull</code> Fortschrittszeilen ausgibt. Mit <code>docker pull -q</code> bleibt es von Anfang an still.',
+                ),
+              ],
+            },
+            {
+              id: 'tip-docker-mysql',
+              platform: 'both',
+              title: 'MySQL im Terminal: mit Docker oder in WSL',
+              body: [
+                p('Für Datenbank-Übungen starte ich MySQL im Terminal – ohne grafische Oberfläche, alles mit NVDA oder JAWS lesbar. Mit Docker reicht ein Befehl:'),
+                code(String.raw`
+docker run -d --name mysql-test \
+  -e MYSQL_ROOT_PASSWORD=geheim \
+  -e MYSQL_DATABASE=test \
+  -p 3306:3306 \
+  -v mysql-daten:/var/lib/mysql \
+  mysql:8.4
+
+docker logs --tail 5 mysql-test               # auf „ready for connections“ warten
+docker exec -it mysql-test mysql -uroot -p test`),
+                list(
+                  'In PowerShell den <code>docker run</code>-Befehl ohne die Backslashes in eine Zeile schreiben.',
+                  'Unter Windows läuft Docker Desktop mit WSL 2 als Unterbau. Alternativ die Docker Engine direkt in WSL installieren: <code>sudo apt install docker.io</code>.',
+                  '<code>-v mysql-daten:/var/lib/mysql</code> legt die Daten in einem Volume ab. Sie bleiben erhalten, auch wenn der Container gelöscht wird.',
+                  '<code>docker stop mysql-test</code> und <code>docker start mysql-test</code> halten die Datenbank an und starten sie wieder.',
+                  'Programme in Java, PHP oder Python verbinden sich über <code>localhost:3306</code>.',
+                ),
+                p('<strong>Ohne Docker, direkt in WSL:</strong> MariaDB ist zu MySQL kompatibel und mit drei Befehlen eingerichtet:'),
+                code(`
+sudo apt install mariadb-server
+sudo service mariadb start
+sudo mariadb`),
+                p('<strong>Mit NVDA und JAWS:</strong>'),
+                list(
+                  'Beim Passwort sagt der Screenreader nichts an – <code>mysql</code> zeigt die getippten Zeichen nicht. Das ist normal; einfach tippen und <kbd>Enter</kbd>.',
+                  'Abfragen mit <code>\\G</code> statt <code>;</code> beenden, dann liest NVDA oder JAWS jeden Datensatz als <em>Spalte: Wert</em> untereinander.',
+                  '<code>tee sitzung.txt</code> im mysql-Client schreibt alle Ausgaben zusätzlich in eine Datei; die lese ich danach in Ruhe im Editor.',
+                  'Lange Ausgaben in NVDA mit <kbd>NVDA</kbd>+<kbd>5</kbd> stumm schalten und mit dem Lesecursor lesen, in JAWS das Bildschirm-Echo mit <kbd>Einfg</kbd>+<kbd>S</kbd> umschalten.',
+                ),
+                why('<strong>Warum:</strong> Jede Übung bekommt ihre eigene, saubere Datenbank, und die Befehle lassen sich in einer Textdatei aufheben und wiederholen.'),
               ],
             },
             {
@@ -260,6 +323,9 @@ Kunde ||--o{ Konto : besitzt
                   'Mehr ERDs aus meiner Ausbildung – Gebrauchtfahrzeuge, Unternehmen, Kurierdienst – im Ordner <a href="https://github.com/Martin1088/Plantuml-With-Screenreader/tree/main/database">database</a> meines Repositorys; Klassen-, Aktivitäts- und Sequenzdiagramme im <a href="https://github.com/Martin1088/Plantuml-With-Screenreader/tree/main/Tutorial">Tutorial</a>.',
                 ),
                 p('Ohne Bild prüfen: <code>plantuml -tutxt erd.puml</code> rendert das Diagramm als Text, <code>plantuml -checkonly erd.puml</code> prüft nur die Syntax.'),
+                list(
+                  '<strong>NVDA und JAWS:</strong> Für Zeichenfolgen wie <code>||--o{</code> die Satzzeichen auf „Alle“ stellen (NVDA <kbd>NVDA</kbd>+<kbd>P</kbd>, JAWS Schnelleinstellungen <kbd>Einfg</kbd>+<kbd>V</kbd>). Eine unklare Beziehung lese ich Zeichen für Zeichen mit NVDA <kbd>Ziffernblock 3</kbd> bzw. JAWS <kbd>Pfeil rechts</kbd> im JAWS-Cursor.',
+                ),
               ],
             },
             {
@@ -281,6 +347,9 @@ print(f"Deine Zahl: {zahl}")`),
                   'Den Text für <code>input()</code> mit Doppelpunkt und Leerzeichen enden lassen. Sonst klebt die eigene Eingabe in der Sprachausgabe direkt am Prompt.',
                   'Mehr Übungen – Listen, verschachtelte Listen, Fakultät, Kreisberechnung, Ratespiel – im Ordner <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/begin/Exercise">begin/Exercise</a>.',
                 ),
+                list(
+                  '<strong>NVDA und JAWS:</strong> Wird der Prompt von <code>input()</code> nicht angesagt, liest NVDA <kbd>NVDA</kbd>+<kbd>Pfeil hoch</kbd> (Laptop: <kbd>NVDA</kbd>+<kbd>L</kbd>) bzw. JAWS <kbd>Einfg</kbd>+<kbd>Pfeil hoch</kbd> die aktuelle Zeile. Die Ansage neuer Ausgabe muss eingeschaltet sein (NVDA <kbd>NVDA</kbd>+<kbd>5</kbd>, JAWS Bildschirm-Echo <kbd>Einfg</kbd>+<kbd>S</kbd>).',
+                ),
               ],
             },
             {
@@ -294,6 +363,9 @@ python3 skript.py 2>&1 | tail -n 3                    # Linux und macOS
 python skript.py 2>&1 | Select-Object -Last 3         # PowerShell`),
                 p('Die letzte Zeile nennt Fehlertyp und Ursache, etwa <code>ValueError: invalid literal for int()</code>. Die Zeile davor enthält Datei und Zeilennummer (<code>File "skript.py", line 4</code>) – damit springe ich im Editor direkt hin.'),
                 code('python3 -m py_compile skript.py   # nur die Syntax prüfen, ohne das Programm zu starten'),
+                list(
+                  '<strong>Im Editor:</strong> In Visual Studio Code springt <kbd>Strg</kbd>+<kbd>G</kbd> zur Zeile aus dem Traceback und <kbd>F8</kbd> zum nächsten Problem; NVDA und JAWS lesen die Meldung dort vor. Im Editor lasse ich mir die Einrückung ansagen (NVDA: Dokumentformatierung <kbd>NVDA</kbd>+<kbd>Strg</kbd>+<kbd>D</kbd>).',
+                ),
               ],
             },
             {
@@ -306,6 +378,9 @@ python skript.py 2>&1 | Select-Object -Last 3         # PowerShell`),
 >>> [m for m in dir(str) if not m.startswith("_")]   # Methoden von Strings, ohne Unterstrich-Namen
 >>> print(str.split.__doc__)                          # Beschreibung einer Methode, ohne Pager`),
                 p('<code>help()</code> öffnet dagegen einen Pager wie <code>less</code>; mit <kbd>q</kbd> kommst du wieder heraus. <code>python3 -i skript.py</code> führt ein Skript aus und bleibt danach in der Shell – praktisch, um Variablen nach dem Lauf abzufragen.'),
+                list(
+                  '<strong>NVDA und JAWS:</strong> Bei Satzzeichen „Alle“ wird jeder Prompt als „größer größer größer“ gelesen. Beim Lesen langer Texte wie <code>__doc__</code> deshalb kurz auf „Einige“ zurückstellen (NVDA <kbd>NVDA</kbd>+<kbd>P</kbd>, JAWS <kbd>Einfg</kbd>+<kbd>V</kbd>), beim Tippen von Code wieder auf „Alle“.',
+                ),
               ],
             },
           ],
@@ -605,6 +680,27 @@ public class Flugzeug implements Fahrzeug {
               ],
             },
             {
+              id: 'tip-jetbrains-mac',
+              platform: 'mac',
+              title: 'IntelliJ und RustRover auf dem Mac: schnell arbeiten mit Cursor-Routing',
+              body: [
+                p('Für Java nutze ich IntelliJ IDEA, für Rust RustRover – beide von JetBrains, mit denselben Tastenkürzeln. Mit VoiceOver und Braillezeile werden sie schnell, wenn man zwei Dinge einrichtet: die Screenreader-Unterstützung und das Cursor-Routing.'),
+                steps(
+                  'Screenreader-Unterstützung einschalten: <kbd>Cmd</kbd>+<kbd>,</kbd> öffnet die Einstellungen, unter „Appearance &amp; Behavior“ › „Appearance“ den Haken bei „Support screen readers“ setzen und die IDE neu starten.',
+                  'In VoiceOver die Braillezeile verbinden (VoiceOver-Dienstprogramm, <kbd>VO</kbd>+<kbd>F8</kbd>, Bereich „Braille“). Die Routing-Tasten über jeder Braillezelle funktionieren dann auch im Editor der IDE.',
+                ),
+                p('<strong>Cursor-Routing</strong> heißt: Eine Routing-Taste über einem Zeichen setzt den Textcursor genau dorthin. Statt mit Pfeiltasten zeichenweise zu einem Fehler zu laufen, ertaste ich die Stelle auf der Braillezeile und drücke einmal – der Cursor steht, und ich kann sofort tippen.'),
+                list(
+                  '<kbd>F2</kbd> / <kbd>Umschalt</kbd>+<kbd>F2</kbd> springt zum nächsten / vorigen Fehler, <kbd>Cmd</kbd>+<kbd>F1</kbd> liest die Fehlermeldung vor. Die genaue Stelle in der Zeile finde ich dann mit Cursor-Routing.',
+                  '<kbd>Option</kbd>+<kbd>Enter</kbd> zeigt Schnellkorrekturen als Liste, etwa einen fehlenden Import.',
+                  '<kbd>Cmd</kbd>+<kbd>L</kbd> springt zu Zeile und Spalte aus einer Compilermeldung, <kbd>Cmd</kbd>+<kbd>E</kbd> listet die zuletzt geöffneten Dateien.',
+                  '<kbd>Cmd</kbd>+<kbd>Umschalt</kbd>+<kbd>A</kbd> („Find Action“) findet jeden Befehl über seinen Namen – kein Suchen in Menüs.',
+                  '<kbd>Ctrl</kbd>+<kbd>R</kbd> startet die zuletzt gewählte Ausführung, <kbd>Cmd</kbd>+<kbd>6</kbd> öffnet die Liste aller Probleme im Projekt.',
+                ),
+                why('<strong>Warum Cursor-Routing:</strong> Sprache sagt mir, <em>was</em> falsch ist, die Braillezeile zeigt mir, <em>wo</em>. Mit einem Tastendruck bin ich dort – das spart bei jedem Fehler viele Pfeiltasten.'),
+              ],
+            },
+            {
               id: 'tip-mac-terminal',
               platform: 'mac',
               title: 'Terminal auf dem Mac: Zwischenablage und Werkzeuge',
@@ -860,7 +956,7 @@ Host gitlab-server
             'Ich habe die technische Leitung für zwei Datenplattformen übernommen: den <a href="https://github.com/samply/itcc-federated-data-hub" lang="en">ITCC Federated Data Hub</a> für die internationale Integration pädiatrischer Krebsdaten über Klinikstandorte hinweg, mit föderierter Annahme von FHIR- und genetischen Daten, pseudonymisierter Speicherung in S3 und Apache Iceberg und Deployment auf Kubernetes. Dazu <strong>LeMeDart</strong>, ein Data Hub mit Partnern in ganz Deutschland: zentrale Datenannahme aus REDCap, Pseudonymisierung und Speicherung.',
             'Ich war verantwortlich für Architektur, Backend-Services, Datenverarbeitung und Deployment und habe den Java-basierten Samply-Exporter mit mehreren Spring-Security-Filter-Chains und gruppenbasierter Autorisierung über OIDC abgesichert.',
           ],
-          tipsHeading: 'Praxis-Tipps: Kubernetes, Editor, Architektur',
+          tipsHeading: 'Praxis-Tipps: Kubernetes, Architektur',
           tips: [
             {
               id: 'tip-kubectl',
@@ -874,24 +970,6 @@ kubectl get pods --no-headers -o custom-columns=NAME:.metadata.name,STATUS:.stat
 kubectl logs deploy/api --tail=20
 kubectl get events --sort-by=.lastTimestamp | tail -n 10`),
                 p('Für <code>kubectl describe</code> gilt dasselbe wie bei Logs: in eine Datei oder durch <code>less</code>, dann mit Suche nach <code>Events</code> oder <code>Error</code> springen.'),
-              ],
-            },
-            {
-              id: 'tip-neovim-quiet',
-              platform: 'both',
-              title: 'NeoVim für den Screenreader ruhig stellen',
-              body: [
-                p('Zeilennummern, Icons und eingeblendete Diagnosen sehen gut aus, werden aber bei jeder Zeile mitgelesen. In meiner Konfiguration (<code>init.lua</code>) schalte ich sie ab und hole mir Informationen gezielt, wenn ich sie brauche:'),
-                code(`
-vim.opt.number = false
-vim.opt.relativenumber = false
-vim.opt.signcolumn = "no"
-vim.diagnostic.config({ virtual_text = false, signs = false })`),
-                list(
-                  '<kbd>]d</kbd> / <kbd>[d</kbd> springt zur nächsten / vorigen Diagnose, <kbd>Strg</kbd>+<kbd>W</kbd> <kbd>d</kbd> zeigt die Meldung an (NeoVim 0.10+)',
-                  '<code>:lua vim.diagnostic.setqflist()</code> und <code>:copen</code> listen alle Fehler untereinander',
-                  'In Distributionen wie AstroNvim lassen sich Icons über <code>icons_enabled</code> abschalten',
-                ),
               ],
             },
             {

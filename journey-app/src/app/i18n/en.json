@@ -7,7 +7,15 @@
     "coaching": "Coaching",
     "search": "Search",
     "switch": "Deutsch",
-    "switchLang": "de"
+    "switchLang": "de",
+    "journeySub": "Journey chapters",
+    "quikstep": "Vocational rehab: QuikStep",
+    "training": "Apprenticeship",
+    "year1": "Year 1",
+    "year2": "Year 2",
+    "year3": "Year 3",
+    "dkfz": "DKFZ",
+    "journeyOverview": "Overview"
   },
   "home": {
     "metaTitle": "My journey as a blind developer | Martin Jurk",
@@ -38,7 +46,11 @@
     "prev": "Previous chapter",
     "next": "Next chapter",
     "overview": "Back to the overview",
-    "pager": "More chapters"
+    "pager": "More chapters",
+    "sectionsHeading": "The three years",
+    "prevSection": "Previous year",
+    "nextSection": "Next year",
+    "chapterOverview": "Overview: {{title}}"
   },
   "toolbar": {
     "label": "Filter tips",
@@ -65,7 +77,7 @@
   },
   "search": {
     "metaTitle": "Search | Martin Jurk",
-    "metaDescription": "Search projects, coaching offers and all practical tips: screen readers, terminal, SQL, Git, Rust, Kubernetes, NeoVim.",
+    "metaDescription": "Search projects, coaching offers and all practical tips: screen readers, terminal, SQL, Git, Rust, IntelliJ, RustRover, Kubernetes.",
     "title": "Search the site",
     "intro": "The search covers projects, coaching offers, sections, tip titles and commands. Results appear as you type.",
     "label": "Search term",

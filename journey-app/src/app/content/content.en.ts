@@ -142,6 +142,10 @@ command | less             # page by page, with /search
 command > output.txt 2>&1  # to a file, then read it in the editor
 cd -                       # back to the previous directory`),
                 why('<strong>Why:</strong> a file in the editor I can read line by line, search, and take my time with – scrolling output I cannot.'),
+                list(
+                  '<strong>NVDA:</strong> <kbd>NVDA</kbd>+<kbd>5</kbd> turns the automatic reporting of new output off and on. Turn it off for long output, then read it with the review cursor (<kbd>Shift</kbd>+<kbd>Numpad 7</kbd> top line, <kbd>Numpad 7</kbd> / <kbd>Numpad 9</kbd> previous / next line).',
+                  '<strong>JAWS:</strong> <kbd>Insert</kbd>+<kbd>S</kbd> switches Screen Echo between “None”, “Highlighted” and “All”. With “Highlighted”, long output no longer rushes past in full; then read it with the JAWS cursor.',
+                ),
               ],
             },
             {
@@ -157,6 +161,10 @@ Get-Content .\app.log -Tail 20
 Get-ChildItem | Out-File list.txt    # read it as a file
 Get-Location | Set-Clipboard         # to the clipboard`),
                 p('In the classic command prompt, <code>dir /b</code> prints names only.'),
+                list(
+                  '<strong>NVDA with the laptop layout:</strong> <kbd>NVDA</kbd>+<kbd>Up Arrow</kbd> / <kbd>NVDA</kbd>+<kbd>Down Arrow</kbd> previous / next line in review, <kbd>NVDA</kbd>+<kbd>Shift</kbd>+<kbd>Period</kbd> current line.',
+                  '<strong>JAWS:</strong> <kbd>Insert</kbd>+<kbd>Numpad Minus</kbd> brings the JAWS cursor to the cursor position, then walk through the output with the arrow keys; <kbd>Numpad Plus</kbd> switches back to the PC cursor. On a laptop, Caps Lock replaces the Insert key.',
+                ),
               ],
             },
             {
@@ -167,6 +175,9 @@ Get-Location | Set-Clipboard         # to the clipboard`),
                 p('PSReadLine shows grey suggestions from your history as you type. Depending on the screen reader they get read out, or they confuse you when correcting, because it is unclear what is really on the line. Turn them off and fetch history on demand with <kbd>F8</kbd> (history matching the start of the line):'),
                 code('Set-PSReadLineOption -PredictionSource None'),
                 p('To make it permanent, put the line in your profile – <code>notepad $PROFILE</code> opens it.'),
+                list(
+                  '<strong>Check what is really on the line:</strong> NVDA <kbd>NVDA</kbd>+<kbd>Up Arrow</kbd> (laptop: <kbd>NVDA</kbd>+<kbd>L</kbd>), JAWS <kbd>Insert</kbd>+<kbd>Up Arrow</kbd>. Without predictions, this reads exactly the command you typed.',
+                ),
               ],
             },
             {
@@ -182,6 +193,10 @@ wsl ls -1              # run a single Linux command from PowerShell
 command | clip.exe     # WSL output to the Windows clipboard
 explorer.exe .         # open the current WSL folder in Explorer`),
                 p('From Windows you reach the Linux files at <code>\\\\wsl$</code>. Keep project code in the Linux file system, not under <code>/mnt/c</code> – it is much faster.'),
+                list(
+                  '<strong>NVDA:</strong> <kbd>NVDA</kbd>+<kbd>C</kbd> reads the clipboard – handy right after <code>command | clip.exe</code>. The Speech Viewer (NVDA menu <kbd>NVDA</kbd>+<kbd>N</kbd>, Tools) shows everything spoken as text to read again.',
+                  '<strong>JAWS:</strong> <kbd>Insert</kbd>+<kbd>Space</kbd>, then <kbd>H</kbd> opens the speech history with the most recent output – to read again and copy.',
+                ),
               ],
             },
             {
@@ -206,6 +221,10 @@ SELECT * FROM application LIMIT 3\G`),
                 p('For scripts and quick counts without borders and headers:'),
                 code(`psql -d app -A -t -F ';' -c "SELECT status, count(*) FROM application GROUP BY status"`),
                 why('<strong>Why:</strong> always start with <code>count(*)</code> or <code>LIMIT</code> – listening to a thousand rows is not data analysis. Try the difference in the demo below.'),
+                list(
+                  '<strong>Punctuation set to “All”:</strong> otherwise speech swallows <code>*</code>, <code>;</code> or brackets. NVDA: press <kbd>NVDA</kbd>+<kbd>P</kbd> until it says “all”. JAWS: <kbd>Insert</kbd>+<kbd>V</kbd> opens Quick Settings; search for “Punctuation” and choose “All”.',
+                  '<strong>Check single characters:</strong> NVDA <kbd>Numpad 2</kbd>, JAWS <kbd>Numpad 5</kbd> says the character at the cursor; pressed twice, it is spelled phonetically – good for <code>l</code> and <code>1</code> in table names.',
+                ),
               ],
             },
             {
@@ -220,6 +239,9 @@ git --no-pager log --oneline -n 10
 git diff --stat
 git diff --word-diff   # shows which word changed, not just the line`),
                 p('If you never want the pager: <code>git config --global core.pager cat</code>.'),
+                list(
+                  '<strong>NVDA and JAWS:</strong> if speech does get stuck in a pager, <kbd>q</kbd> quits it. For <code>--word-diff</code>, set punctuation to “All” – only then are the markers <code>[-old-]</code> and <code>{+new+}</code> read out.',
+                ),
               ],
             },
             {
@@ -230,6 +252,47 @@ git diff --word-diff   # shows which word changed, not just the line`),
                 p('<code>docker ps</code> prints a very wide table. With <code>--format</code> you get exactly the fields you need:'),
                 code(`docker ps --format '{{.Names}}: {{.Status}}'`),
                 p('Result, for example: <code>db: Up 2 hours</code> – one line per container, understood instantly.'),
+                list(
+                  '<strong>NVDA and JAWS:</strong> <kbd>Ctrl</kbd> stops speech immediately – for example when <code>docker pull</code> prints progress lines. With <code>docker pull -q</code> it stays quiet from the start.',
+                ),
+              ],
+            },
+            {
+              id: 'tip-docker-mysql',
+              platform: 'both',
+              title: 'MySQL in the terminal: with Docker or in WSL',
+              body: [
+                p('For database exercises I start MySQL in the terminal – no graphical interface, everything readable with NVDA or JAWS. With Docker, one command is enough:'),
+                code(String.raw`
+docker run -d --name mysql-test \
+  -e MYSQL_ROOT_PASSWORD=secret \
+  -e MYSQL_DATABASE=test \
+  -p 3306:3306 \
+  -v mysql-data:/var/lib/mysql \
+  mysql:8.4
+
+docker logs --tail 5 mysql-test               # wait for "ready for connections"
+docker exec -it mysql-test mysql -uroot -p test`),
+                list(
+                  'In PowerShell, write the <code>docker run</code> command on one line without the backslashes.',
+                  'On Windows, Docker Desktop runs on top of WSL 2. Alternatively, install Docker Engine directly in WSL: <code>sudo apt install docker.io</code>.',
+                  '<code>-v mysql-data:/var/lib/mysql</code> keeps the data in a volume. It survives even when the container is deleted.',
+                  '<code>docker stop mysql-test</code> and <code>docker start mysql-test</code> stop the database and start it again.',
+                  'Programs in Java, PHP or Python connect via <code>localhost:3306</code>.',
+                ),
+                p('<strong>Without Docker, directly in WSL:</strong> MariaDB is compatible with MySQL and set up with three commands:'),
+                code(`
+sudo apt install mariadb-server
+sudo service mariadb start
+sudo mariadb`),
+                p('<strong>With NVDA and JAWS:</strong>'),
+                list(
+                  'At the password prompt the screen reader says nothing – <code>mysql</code> does not echo the characters. That is normal; just type and press <kbd>Enter</kbd>.',
+                  'End queries with <code>\\G</code> instead of <code>;</code>, and NVDA or JAWS reads every record as <em>column: value</em>, one below the other.',
+                  '<code>tee session.txt</code> in the mysql client also writes all output to a file, which I then read calmly in the editor.',
+                  'Long output: mute it in NVDA with <kbd>NVDA</kbd>+<kbd>5</kbd> and read it with the review cursor; in JAWS switch Screen Echo with <kbd>Insert</kbd>+<kbd>S</kbd>.',
+                ),
+                why('<strong>Why:</strong> every exercise gets its own clean database, and the commands can be kept in a text file and repeated.'),
               ],
             },
             {
@@ -260,6 +323,9 @@ Customer ||--o{ Account : owns
                   'More ERDs from my apprenticeship – used cars, a company, a courier service – in the <a href="https://github.com/Martin1088/Plantuml-With-Screenreader/tree/main/database">database</a> folder of my repository; class, activity and sequence diagrams in the <a href="https://github.com/Martin1088/Plantuml-With-Screenreader/tree/main/Tutorial">tutorial</a>.',
                 ),
                 p('Checking without an image: <code>plantuml -tutxt erd.puml</code> renders the diagram as text, <code>plantuml -checkonly erd.puml</code> only checks the syntax.'),
+                list(
+                  '<strong>NVDA and JAWS:</strong> for sequences like <code>||--o{</code>, set punctuation to “All” (NVDA <kbd>NVDA</kbd>+<kbd>P</kbd>, JAWS Quick Settings <kbd>Insert</kbd>+<kbd>V</kbd>). I read an unclear relationship character by character with NVDA <kbd>Numpad 3</kbd> or JAWS <kbd>Right Arrow</kbd> in the JAWS cursor.',
+                ),
               ],
             },
             {
@@ -281,6 +347,9 @@ print(f"Your number: {number}")`),
                   'End the prompt for <code>input()</code> with a colon and a space. Otherwise your own input runs straight into the prompt in speech.',
                   'More exercises – lists, nested lists, factorial, circle area, a guessing game – in the folder <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/begin/Exercise">begin/Exercise</a>.',
                 ),
+                list(
+                  '<strong>NVDA and JAWS:</strong> if the <code>input()</code> prompt is not announced, NVDA <kbd>NVDA</kbd>+<kbd>Up Arrow</kbd> (laptop: <kbd>NVDA</kbd>+<kbd>L</kbd>) or JAWS <kbd>Insert</kbd>+<kbd>Up Arrow</kbd> reads the current line. Reporting of new output must be on (NVDA <kbd>NVDA</kbd>+<kbd>5</kbd>, JAWS Screen Echo <kbd>Insert</kbd>+<kbd>S</kbd>).',
+                ),
               ],
             },
             {
@@ -294,6 +363,9 @@ python3 script.py 2>&1 | tail -n 3                    # Linux and macOS
 python script.py 2>&1 | Select-Object -Last 3         # PowerShell`),
                 p('The last line names the error type and cause, such as <code>ValueError: invalid literal for int()</code>. The line before it holds the file and line number (<code>File "script.py", line 4</code>) – I use it to jump straight there in the editor.'),
                 code('python3 -m py_compile script.py   # check the syntax only, without running the program'),
+                list(
+                  '<strong>In the editor:</strong> in Visual Studio Code, <kbd>Ctrl</kbd>+<kbd>G</kbd> jumps to the line from the traceback and <kbd>F8</kbd> to the next problem; NVDA and JAWS read the message there. In the editor I have indentation announced (NVDA: document formatting <kbd>NVDA</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd>).',
+                ),
               ],
             },
             {
@@ -306,6 +378,9 @@ python script.py 2>&1 | Select-Object -Last 3         # PowerShell`),
 >>> [m for m in dir(str) if not m.startswith("_")]   # string methods, without the underscore names
 >>> print(str.split.__doc__)                          # description of a method, without a pager`),
                 p('<code>help()</code>, on the other hand, opens a pager like <code>less</code>; press <kbd>q</kbd> to get out. <code>python3 -i script.py</code> runs a script and then stays in the shell – handy for inspecting variables after the run.'),
+                list(
+                  '<strong>NVDA and JAWS:</strong> with punctuation on “All”, every prompt is read as “greater greater greater”. For long text such as <code>__doc__</code>, switch briefly to “Some” (NVDA <kbd>NVDA</kbd>+<kbd>P</kbd>, JAWS <kbd>Insert</kbd>+<kbd>V</kbd>), and back to “All” for typing code.',
+                ),
               ],
             },
           ],
@@ -605,6 +680,27 @@ public class Flugzeug implements Fahrzeug {
               ],
             },
             {
+              id: 'tip-jetbrains-mac',
+              platform: 'mac',
+              title: 'IntelliJ and RustRover on the Mac: work fast with cursor routing',
+              body: [
+                p('For Java I use IntelliJ IDEA, for Rust RustRover – both from JetBrains, with the same shortcuts. With VoiceOver and a braille display they become fast once you set up two things: screen reader support and cursor routing.'),
+                steps(
+                  'Turn on screen reader support: <kbd>Cmd</kbd>+<kbd>,</kbd> opens the settings; under “Appearance &amp; Behavior” › “Appearance”, tick “Support screen readers” and restart the IDE.',
+                  'Connect the braille display in VoiceOver (VoiceOver Utility, <kbd>VO</kbd>+<kbd>F8</kbd>, “Braille” category). The routing keys above each braille cell then work in the IDE’s editor too.',
+                ),
+                p('<strong>Cursor routing</strong> means: a routing key above a character puts the text cursor exactly there. Instead of walking to an error character by character with the arrow keys, I find the spot on the braille display and press once – the cursor is there, and I can start typing.'),
+                list(
+                  '<kbd>F2</kbd> / <kbd>Shift</kbd>+<kbd>F2</kbd> jumps to the next / previous error, <kbd>Cmd</kbd>+<kbd>F1</kbd> reads the error message. I then find the exact position in the line with cursor routing.',
+                  '<kbd>Option</kbd>+<kbd>Enter</kbd> shows quick fixes as a list, such as a missing import.',
+                  '<kbd>Cmd</kbd>+<kbd>L</kbd> jumps to the line and column from a compiler message, <kbd>Cmd</kbd>+<kbd>E</kbd> lists recently opened files.',
+                  '<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> (“Find Action”) finds any command by its name – no searching through menus.',
+                  '<kbd>Ctrl</kbd>+<kbd>R</kbd> runs the last selected run configuration, <kbd>Cmd</kbd>+<kbd>6</kbd> opens the list of all problems in the project.',
+                ),
+                why('<strong>Why cursor routing:</strong> speech tells me <em>what</em> is wrong, the braille display shows me <em>where</em>. One key press takes me there – that saves many arrow keys on every error.'),
+              ],
+            },
+            {
               id: 'tip-mac-terminal',
               platform: 'mac',
               title: 'Terminal on the Mac: clipboard and tools',
@@ -860,7 +956,7 @@ Host gitlab-server
             'I took over as technical lead for two data platforms: the <a href="https://github.com/samply/itcc-federated-data-hub">ITCC Federated Data Hub</a> for the international integration of paediatric cancer data across clinical sites, with federated ingestion of FHIR and genetic data, pseudonymised storage in S3 and Apache Iceberg, and deployment on Kubernetes. And <strong>LeMeDart</strong>, a data hub with partners across Germany: central data intake from REDCap, pseudonymisation and storage.',
             'I was responsible for architecture, backend services, data processing and deployment, and secured the Java-based Samply Exporter with multiple Spring Security filter chains and group-based authorisation via OIDC.',
           ],
-          tipsHeading: 'Practical tips: Kubernetes, editor, architecture',
+          tipsHeading: 'Practical tips: Kubernetes, architecture',
           tips: [
             {
               id: 'tip-kubectl',
@@ -874,24 +970,6 @@ kubectl get pods --no-headers -o custom-columns=NAME:.metadata.name,STATUS:.stat
 kubectl logs deploy/api --tail=20
 kubectl get events --sort-by=.lastTimestamp | tail -n 10`),
                 p('The same goes for <code>kubectl describe</code> as for logs: into a file or through <code>less</code>, then search for <code>Events</code> or <code>Error</code>.'),
-              ],
-            },
-            {
-              id: 'tip-neovim-quiet',
-              platform: 'both',
-              title: 'Quieten NeoVim for the screen reader',
-              body: [
-                p('Line numbers, icons and inline diagnostics look nice but get read out with every line. In my configuration (<code>init.lua</code>) I turn them off and fetch information on demand:'),
-                code(`
-vim.opt.number = false
-vim.opt.relativenumber = false
-vim.opt.signcolumn = "no"
-vim.diagnostic.config({ virtual_text = false, signs = false })`),
-                list(
-                  '<kbd>]d</kbd> / <kbd>[d</kbd> jumps to the next / previous diagnostic, <kbd>Ctrl</kbd>+<kbd>W</kbd> <kbd>d</kbd> shows the message (NeoVim 0.10+)',
-                  '<code>:lua vim.diagnostic.setqflist()</code> and <code>:copen</code> list all errors one below the other',
-                  'In distributions such as AstroNvim, icons can be turned off via <code>icons_enabled</code>',
-                ),
               ],
             },
             {

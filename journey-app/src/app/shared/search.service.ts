@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Block, ChapterId, Lang, Platform } from '../content/model';
-import { PageKey } from '../content/paths';
+import { PageKey, pageOfSection } from '../content/paths';
 import { LangService } from './lang.service';
 import { PlatformFilter } from './prefs.service';
 
@@ -88,10 +88,11 @@ export class SearchService {
     for (const ch of content.chapters) {
       for (const s of ch.sections) {
         const text = s.story.map(stripHtml).join(' ');
-        docs.push(this.doc('section', ch.id, ch.id, ch.title, s.title, s.title, text, null, s.id));
+        const page = pageOfSection(ch.id, s.id);
+        docs.push(this.doc('section', ch.id, page, ch.title, s.title, s.title, text, null, s.id));
         for (const tip of s.tips) {
           const tipText = tip.body.map(blockText).join(' ');
-          docs.push(this.doc('tip', ch.id, ch.id, ch.title, s.title, tip.title, tipText, tip.platform, tip.id));
+          docs.push(this.doc('tip', ch.id, page, ch.title, s.title, tip.title, tipText, tip.platform, tip.id));
         }
       }
     }

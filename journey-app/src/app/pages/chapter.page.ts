@@ -2,12 +2,12 @@ import {
   Component, Injector, PLATFORM_ID, afterNextRender, computed, effect, inject, signal, untracked, viewChildren,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
-import { ChapterId, Tip } from '../content/model';
-import { CHAPTER_ORDER, link } from '../content/paths';
+import { ChapterId, Section, Tip } from '../content/model';
+import { CHAPTER_ORDER, PageKey, SECTION_PAGES, link, pageOfSection } from '../content/paths';
 import { AnnouncerService } from '../shared/announcer.service';
 import { LangService } from '../shared/lang.service';
 import { PlatformFilter, PrefsService } from '../shared/prefs.service';
@@ -24,25 +24,41 @@ import { FormErrorDemo } from '../demos/form-error.demo';
     <div class="hero">
       <div class="wrap">
         <header>
-          <p class="eyebrow">{{ 'chapter.chapterOf' | translate: { n: index() + 1 } }} · {{ chapter().when }}</p>
-          <h1 id="main-heading" tabindex="-1">{{ chapter().title }}</h1>
-          <p class="lead" [innerHTML]="chapter().lead"></p>
+          @if (section(); as cur) {
+            <p class="eyebrow">{{ chapter().title }} · {{ cur.when }}</p>
+            <h1 id="main-heading" tabindex="-1">{{ cur.title }}</h1>
+          } @else {
+            <p class="eyebrow">{{ 'chapter.chapterOf' | translate: { n: index() + 1 } }} · {{ chapter().when }}</p>
+            <h1 id="main-heading" tabindex="-1">{{ chapter().title }}</h1>
+            <p class="lead" [innerHTML]="chapter().lead"></p>
+          }
+          @if (!split() || section()) {
           <nav [attr.aria-label]="'chapter.inChapter' | translate">
             <ol class="section-nav">
               @for (s of chapter().sections; track s.id) {
-                <li><a [routerLink]="[]" [fragment]="s.id">
-                  <span class="when">{{ s.when }}</span>
-                  <span class="name">{{ s.title }}</span>
-                </a></li>
+                <li>
+                  @if (split()) {
+                    <a [routerLink]="sectionLink(s)" [attr.aria-current]="section()?.id === s.id ? 'page' : null">
+                      <span class="when">{{ s.when }}</span>
+                      <span class="name">{{ s.title }}</span>
+                    </a>
+                  } @else {
+                    <a [routerLink]="[]" [fragment]="s.id">
+                      <span class="when">{{ s.when }}</span>
+                      <span class="name">{{ s.title }}</span>
+                    </a>
+                  }
+                </li>
               }
             </ol>
           </nav>
+          }
         </header>
       </div>
     </div>
 
     <div class="wrap">
-      @if (interactive()) {
+      @if (interactive() && totalCount() > 0) {
         <div class="tip-toolbar" role="group" [attr.aria-label]="'toolbar.label' | translate">
           <fieldset>
             <legend>{{ 'toolbar.platform' | translate }}</legend>
@@ -61,14 +77,35 @@ import { FormErrorDemo } from '../demos/form-error.demo';
         </div>
       }
 
-      @for (s of chapter().sections; track s.id; let i = $index) {
-        <section class="station" [id]="s.id" [attr.aria-labelledby]="'h-' + s.id">
-          <span class="station-no" aria-hidden="true">{{ i + 1 }}</span>
-          <p class="eyebrow">{{ s.when }}</p>
-          <h2 [id]="'h-' + s.id">{{ s.title }}</h2>
-          @for (para of s.story; track $index) { <p [innerHTML]="para"></p> }
+      @if (split() && !section()) {
+        <section aria-labelledby="years-h">
+          <h2 id="years-h">{{ 'chapter.sectionsHeading' | translate }}</h2>
+          <ol class="station-nav">
+            @for (s of chapter().sections; track s.id) {
+              <li>
+                <a [routerLink]="sectionLink(s)">
+                  <span class="when">{{ s.when }}</span>
+                  <span class="name">{{ s.title }}</span>
+                  <span class="count">{{ 'home.tips' | translate: { count: s.tips.length } }}</span>
+                </a>
+              </li>
+            }
+          </ol>
+        </section>
+      }
 
-          <h3>{{ s.tipsHeading }}</h3>
+      @for (s of shown(); track s.id; let i = $index) {
+        <section class="station" [id]="s.id" [attr.aria-labelledby]="section() ? 'main-heading' : 'h-' + s.id">
+          @if (section()) {
+            @for (para of s.story; track $index) { <p [innerHTML]="para"></p> }
+            <h2>{{ s.tipsHeading }}</h2>
+          } @else {
+            <span class="station-no" aria-hidden="true">{{ i + 1 }}</span>
+            <p class="eyebrow">{{ s.when }}</p>
+            <h2 [id]="'h-' + s.id">{{ s.title }}</h2>
+            @for (para of s.story; track $index) { <p [innerHTML]="para"></p> }
+            <h3>{{ s.tipsHeading }}</h3>
+          }
           <ul class="tips" role="list">
             @for (tip of s.tips; track tip.id) {
               @if (visible(tip)) {
@@ -101,11 +138,15 @@ import { FormErrorDemo } from '../demos/form-error.demo';
 
       <nav class="chapter-pager" [attr.aria-label]="'chapter.pager' | translate">
         @if (prev(); as p) {
-          <a [routerLink]="p.link" rel="prev"><span class="when">{{ 'chapter.prev' | translate }}</span> {{ p.title }}</a>
+          <a [routerLink]="p.link" rel="prev"><span class="when">{{ p.label | translate }}</span> {{ p.title }}</a>
         }
-        <a [routerLink]="homeLink()">{{ 'chapter.overview' | translate }}</a>
+        @if (section()) {
+          <a [routerLink]="chapterLink()">{{ 'chapter.chapterOverview' | translate: { title: chapter().title } }}</a>
+        } @else {
+          <a [routerLink]="homeLink()">{{ 'chapter.overview' | translate }}</a>
+        }
         @if (next(); as n) {
-          <a [routerLink]="n.link" rel="next"><span class="when">{{ 'chapter.next' | translate }}</span> {{ n.title }}</a>
+          <a [routerLink]="n.link" rel="next"><span class="when">{{ n.label | translate }}</span> {{ n.title }}</a>
         }
       </nav>
     </div>
@@ -113,6 +154,7 @@ import { FormErrorDemo } from '../demos/form-error.demo';
 })
 export class ChapterPage {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly langs = inject(LangService);
   private readonly seo = inject(SeoService);
   private readonly announcer = inject(AnnouncerService);
@@ -127,11 +169,24 @@ export class ChapterPage {
   private readonly chapterId = toSignal(this.route.data.pipe(map((d) => d['chapter'] as ChapterId)), {
     initialValue: this.route.snapshot.data['chapter'] as ChapterId,
   });
+  private readonly sectionId = toSignal(this.route.data.pipe(map((d) => (d['section'] as string | undefined) ?? null)), {
+    initialValue: (this.route.snapshot.data['section'] as string | undefined) ?? null,
+  });
   private readonly fragment = toSignal(this.route.fragment, { initialValue: this.route.snapshot.fragment });
 
   protected readonly chapter = computed(() => this.langs.chapter(this.chapterId()));
   protected readonly index = computed(() => CHAPTER_ORDER.indexOf(this.chapterId()));
-  private readonly allTips = computed(() => this.chapter().sections.flatMap((s) => s.tips));
+  /** The chapter's sections have pages of their own; the chapter page is an overview. */
+  protected readonly split = computed(() => this.chapter().sections.some((s) => s.id in SECTION_PAGES));
+  /** The section this page shows on its own, if any. */
+  protected readonly section = computed(() => this.chapter().sections.find((s) => s.id === this.sectionId()) ?? null);
+  /** Sections rendered in full on this page. */
+  protected readonly shown = computed<Section[]>(() => {
+    const cur = this.section();
+    if (cur) return [cur];
+    return this.split() ? [] : this.chapter().sections;
+  });
+  private readonly allTips = computed(() => this.shown().flatMap((s) => s.tips));
   protected readonly totalCount = computed(() => this.allTips().length);
   protected readonly visibleCount = computed(() => this.allTips().filter((t) => this.visible(t)).length);
   protected readonly allOpen = computed(() => {
@@ -139,6 +194,7 @@ export class ChapterPage {
     return v.length > 0 && v.every((t) => this.openIds().has(t.id));
   });
   protected readonly homeLink = computed(() => link(this.langs.lang(), 'journey'));
+  protected readonly chapterLink = computed(() => link(this.langs.lang(), this.chapterId()));
   protected readonly prev = computed(() => this.neighbour(-1));
   protected readonly next = computed(() => this.neighbour(1));
 
@@ -146,13 +202,31 @@ export class ChapterPage {
     effect(() => {
       const lang = this.langs.lang();
       const ch = this.chapter();
-      this.seo.set(lang, ch.id, `${ch.title} | ${this.langs.t('nav.journey')} | Martin Jurk`, ch.short + ' ' + stripHtml(ch.lead).slice(0, 120) + '…');
+      const cur = this.section();
+      if (cur) {
+        const page = pageOfSection(ch.id, cur.id);
+        this.seo.set(lang, page, `${cur.title} | ${ch.title} | Martin Jurk`, stripHtml(cur.story[0] ?? '').slice(0, 155) + '…');
+      } else {
+        this.seo.set(lang, ch.id, `${ch.title} | ${this.langs.t('nav.journey')} | Martin Jurk`, ch.short + ' ' + stripHtml(ch.lead).slice(0, 120) + '…');
+      }
     });
 
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
       afterNextRender(() => {
         this.prefs.restore();
         this.interactive.set(true);
+      });
+      // Old deep links to the overview (#lehrjahr-1, #tip-…) move to the page that now shows them.
+      effect(() => {
+        const id = this.fragment();
+        if (!id || !this.split() || this.section()) return;
+        const target = this.chapter().sections.find((s) => s.id === id || s.tips.some((t) => t.id === id));
+        if (!target) return;
+        const page = pageOfSection(this.chapterId(), target.id);
+        untracked(() => this.router.navigate([link(this.langs.lang(), page)], {
+          fragment: id === target.id ? undefined : id,
+          replaceUrl: true,
+        }));
       });
       // Deep link to a tip (#tip-…): open it, make sure the filter shows it, focus it.
       effect(() => {
@@ -200,9 +274,30 @@ export class ChapterPage {
     this.announcer.announce(this.langs.t('toolbar.shown', { n: this.visibleCount(), total: this.totalCount() }));
   }
 
-  private neighbour(delta: number) {
+  protected sectionLink(s: Section): string {
+    return link(this.langs.lang(), pageOfSection(this.chapterId(), s.id));
+  }
+
+  private neighbour(delta: number): { link: string; title: string; label: string } | null {
+    const lang = this.langs.lang();
+    const cur = this.section();
+    if (cur) {
+      const sections = this.chapter().sections;
+      const s = sections[sections.indexOf(cur) + delta];
+      if (s) {
+        return {
+          link: link(lang, pageOfSection(this.chapterId(), s.id)),
+          title: s.title,
+          label: delta < 0 ? 'chapter.prevSection' : 'chapter.nextSection',
+        };
+      }
+    }
     const id = CHAPTER_ORDER[this.index() + delta];
     if (!id) return null;
-    return { link: link(this.langs.lang(), id), title: this.langs.chapter(id).title };
+    return {
+      link: link(lang, id as PageKey),
+      title: this.langs.chapter(id).title,
+      label: delta < 0 ? 'chapter.prev' : 'chapter.next',
+    };
   }
 }

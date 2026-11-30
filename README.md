@@ -11,10 +11,18 @@ published to GitHub Pages by `.github/workflows/pages.yml`.
 | Coaching        | `/coaching/`              | `/de/coaching/`         |
 | Journey         | `/journey/`               | `/de/weg/`              |
 | Journey chapters| `/journey/quikstep/` …    | `/de/weg/quikstep/` …   |
+| Apprenticeship years | `/journey/apprenticeship/year-1/` … | `/de/weg/ausbildung/lehrjahr-1/` … |
 | Search          | `/search/`                | `/de/suche/`            |
 
 The old German journey addresses (`/journey/de/…`) and `/journey/search/`
 get static redirect pages (`npm run redirects`), fragments included.
+Old links to a year or tip on the apprenticeship page (`/de/weg/ausbildung/#tip-…`)
+are forwarded in the browser to the year page that now shows it.
+
+The top bar has a submenu for the journey (link plus a disclosure button with
+`aria-expanded`; Escape closes it and returns focus to the button). Sections
+listed in `SECTION_PAGES` (`content/paths.ts`) get a page of their own; their
+chapter page becomes an overview.
 
 ## Structure
 
