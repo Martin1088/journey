@@ -7,7 +7,15 @@
     "coaching": "Coaching",
     "search": "Suche",
     "switch": "English",
-    "switchLang": "en"
+    "switchLang": "en",
+    "journeySub": "Kapitel von Mein Weg",
+    "quikstep": "QuikStep",
+    "training": "Ausbildung",
+    "year1": "1. Lehrjahr",
+    "year2": "2. Lehrjahr",
+    "year3": "3. Lehrjahr",
+    "dkfz": "DKFZ",
+    "journeyOverview": "Übersicht"
   },
   "home": {
     "metaTitle": "Mein Weg als blinder Entwickler | Martin Jurk",
@@ -38,7 +46,11 @@
     "prev": "Vorheriges Kapitel",
     "next": "Nächstes Kapitel",
     "overview": "Zur Übersicht",
-    "pager": "Weitere Kapitel"
+    "pager": "Weitere Kapitel",
+    "sectionsHeading": "Die drei Lehrjahre",
+    "prevSection": "Vorheriges Lehrjahr",
+    "nextSection": "Nächstes Lehrjahr",
+    "chapterOverview": "Übersicht: {{title}}"
   },
   "toolbar": {
     "label": "Tipps filtern",

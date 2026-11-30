@@ -7,7 +7,15 @@
     "coaching": "Coaching",
     "search": "Search",
     "switch": "Deutsch",
-    "switchLang": "de"
+    "switchLang": "de",
+    "journeySub": "Journey chapters",
+    "quikstep": "QuikStep",
+    "training": "Apprenticeship",
+    "year1": "Year 1",
+    "year2": "Year 2",
+    "year3": "Year 3",
+    "dkfz": "DKFZ",
+    "journeyOverview": "Overview"
   },
   "home": {
     "metaTitle": "My journey as a blind developer | Martin Jurk",
@@ -38,7 +46,11 @@
     "prev": "Previous chapter",
     "next": "Next chapter",
     "overview": "Back to the overview",
-    "pager": "More chapters"
+    "pager": "More chapters",
+    "sectionsHeading": "The three years",
+    "prevSection": "Previous year",
+    "nextSection": "Next year",
+    "chapterOverview": "Overview: {{title}}"
   },
   "toolbar": {
     "label": "Filter tips",

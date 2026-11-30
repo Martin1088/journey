@@ -23,6 +23,9 @@ function routesFor(lang: Lang): Routes {
     { path: p.journey, component: JourneyPage, data, resolve, pathMatch },
     { path: p.quikstep, component: ChapterPage, data: { ...data, chapter: 'quikstep' }, resolve, pathMatch },
     { path: p.training, component: ChapterPage, data: { ...data, chapter: 'training' }, resolve, pathMatch },
+    { path: p.year1, component: ChapterPage, data: { ...data, chapter: 'training', section: 'lehrjahr-1' }, resolve, pathMatch },
+    { path: p.year2, component: ChapterPage, data: { ...data, chapter: 'training', section: 'lehrjahr-2' }, resolve, pathMatch },
+    { path: p.year3, component: ChapterPage, data: { ...data, chapter: 'training', section: 'lehrjahr-3' }, resolve, pathMatch },
     { path: p.dkfz, component: ChapterPage, data: { ...data, chapter: 'dkfz' }, resolve, pathMatch },
     { path: p.search, component: SearchPage, data, resolve, pathMatch },
   ];
