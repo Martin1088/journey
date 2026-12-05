@@ -22,6 +22,7 @@ export const CONTENT_DE: SiteContent = {
           story: [
             'Der erste Teil der Reha drehte sich nicht um Informatik, sondern um das Werkzeug davor: Screenreader, Tastenkürzel, Audioausgabe und Brailleschrift. Ohne diese Grundlage ist jede Programmiersprache nur ein weiteres Hindernis.',
             'Mit Coaching habe ich gelernt, mich über die Struktur von Dokumenten und Anwendungen zu bewegen, statt sie Zeile für Zeile anzuhören. Meine Werkzeuge waren Windows mit den Screenreadern NVDA und JAWS – bis zu meinem Umstieg auf den Mac im dritten Lehrjahr.',
+            'Alles, was ich dabei gelernt habe, habe ich in einem persönlichen Handbuch gesammelt: Tastenkürzel und Abläufe für Windows, JAWS, Word, Excel, Outlook und Firefox, nach Programm und Aufgabe geordnet. Ein Auszug daraus steht in den Tipps unten.',
           ],
           tipsHeading: 'Praxis-Tipps für den Einstieg',
           tips: [
@@ -63,6 +64,91 @@ export const CONTENT_DE: SiteContent = {
                   'Für die eine Zeile mit dem Syntaxfehler: Braille',
                   'Die Satzzeichen-Ansage für Code-Arbeit auf „alle“ stellen, damit auch die Sprache Klammern vorliest',
                 ),
+              ],
+            },
+            {
+              id: 'tip-handbook-jaws',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: JAWS-Befehle für jeden Tag',
+              body: [
+                p('Die JAWS-Taste ist <kbd>Einfg</kbd>. Diese Befehle nutze ich ständig:'),
+                list(
+                  '<kbd>Einfg</kbd>+<kbd>T</kbd> Fenstertitel ansagen, <kbd>Einfg</kbd>+<kbd>B</kbd> ganzes Fenster vorlesen (etwa einen Dialog)',
+                  '<kbd>Einfg</kbd>+<kbd>F</kbd> Formatierung an der Cursorposition ansagen',
+                  '<kbd>Einfg</kbd>+<kbd>F12</kbd> Uhrzeit, zweimal schnell gedrückt: Datum',
+                  '<kbd>Einfg</kbd>+<kbd>J</kbd> JAWS-Fenster, <kbd>Einfg</kbd>+<kbd>6</kbd> Einstellungscenter, <kbd>Einfg</kbd>+<kbd>1</kbd> Tastaturhilfe ein/aus',
+                  '<kbd>Num-Minus</kbd> JAWS-Cursor, <kbd>Num-Plus</kbd> PC-Cursor; <kbd>Einfg</kbd>+<kbd>Num-Minus</kbd> holt den JAWS-Cursor an die Position des PC-Cursors',
+                  '<kbd>Einfg</kbd>+<kbd>Leertaste</kbd>, dann <kbd>F11</kbd>: Bildschirmvorhang ein/aus – der Bildschirm bleibt dunkel',
+                  '<kbd>Einfg</kbd>+<kbd>Leertaste</kbd>, dann <kbd>O</kbd>: Texterkennung (OCR); mit <kbd>?</kbd> danach die Liste der OCR-Befehle',
+                ),
+              ],
+            },
+            {
+              id: 'tip-handbook-word',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Word mit Struktur',
+              body: [
+                p('In Word arbeite ich mit Überschriften und Formatvorlagen statt mit sichtbarer Formatierung – dann kann ich mich auch mit dem Screenreader im Dokument bewegen.'),
+                list(
+                  '<kbd>Alt</kbd>+<kbd>1</kbd>, <kbd>Alt</kbd>+<kbd>2</kbd>, <kbd>Alt</kbd>+<kbd>3</kbd>: Überschrift Ebene 1 bis 3, ohne vorher zu markieren',
+                  '<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd> zurück zum Standard, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>F</kbd> fett, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>K</kbd> kursiv',
+                  '<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>C</kbd> / <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>V</kbd> Formatierung kopieren und übertragen',
+                  '<kbd>Umschalt</kbd>+<kbd>Enter</kbd> Zeilenumbruch, <kbd>Strg</kbd>+<kbd>Enter</kbd> Seitenumbruch, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Leertaste</kbd> geschütztes Leerzeichen',
+                  'Inhaltsverzeichnis: <kbd>Alt</kbd>, <kbd>C</kbd>, <kbd>I</kbd> (Registerkarte Referenzen); aktualisieren mit <kbd>F9</kbd> im Verzeichnis',
+                  'Mit JAWS: <kbd>Alt</kbd>+<kbd>Pfeil hoch/runter</kbd> springt satzweise, <kbd>Strg</kbd>+<kbd>Pfeil hoch/runter</kbd> absatzweise; <kbd>F7</kbd> startet die Rechtschreibprüfung',
+                ),
+                why('<strong>Warum:</strong> Echte Überschriften erscheinen in der Überschriftenliste (<kbd>Einfg</kbd>+<kbd>F6</kbd>) und im Inhaltsverzeichnis – fett gesetzter Text nicht.'),
+              ],
+            },
+            {
+              id: 'tip-handbook-excel',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Excel ohne Maus',
+              body: [
+                list(
+                  '<kbd>Strg</kbd>+<kbd>Pos1</kbd> / <kbd>Strg</kbd>+<kbd>Ende</kbd> zum Anfang / Ende der Tabelle, <kbd>Strg</kbd>+<kbd>Pfeiltaste</kbd> zum Rand des Datenbereichs',
+                  '<kbd>Strg</kbd>+<kbd>Bild auf/ab</kbd> wechselt das Tabellenblatt',
+                  '<kbd>Umschalt</kbd>+<kbd>Leertaste</kbd> ganze Zeile, <kbd>Strg</kbd>+<kbd>Leertaste</kbd> ganze Spalte markieren; <kbd>Strg</kbd>+<kbd>G</kbd> springt zu einem Bereich wie <code>A1:B10</code>',
+                  '<kbd>Strg</kbd>+<kbd>1</kbd> Zellen formatieren, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>4</kbd> Währung, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>5</kbd> Prozent',
+                  '<kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>0</kbd> AutoSumme; <kbd>F4</kbd> macht beim Eingeben einer Formel den Zellbezug absolut',
+                  '<kbd>Strg</kbd>+<kbd>U</kbd> nach unten, <kbd>Strg</kbd>+<kbd>R</kbd> nach rechts ausfüllen (vorher markieren)',
+                ),
+                p('Die wichtigsten Formeln (deutsches Excel, Trennzeichen Semikolon):'),
+                code(`
+=SUMME(A1:D1)
+=ANZAHL(A2:A8)
+=MITTELWERT(B2:B10)
+=MAX(B2:B10)   =MIN(B2:B10)
+=WENN(B2>=50;"gut";"nachholen")`),
+              ],
+            },
+            {
+              id: 'tip-handbook-outlook',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Outlook und Schnellbausteine',
+              body: [
+                list(
+                  '<kbd>Strg</kbd>+<kbd>1</kbd> E-Mail, <kbd>Strg</kbd>+<kbd>2</kbd> Kalender; <kbd>Strg</kbd>+<kbd>Y</kbd> springt zu einem Ordner',
+                  '<kbd>Strg</kbd>+<kbd>N</kbd> neues Element, <kbd>Alt</kbd>+<kbd>S</kbd> senden, <kbd>Strg</kbd>+<kbd>R</kbd> antworten, <kbd>Strg</kbd>+<kbd>F</kbd> weiterleiten',
+                  '<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>V</kbd> E-Mail in einen Ordner verschieben, <kbd>F9</kbd> senden und empfangen',
+                  '<kbd>Strg</kbd>+<kbd>K</kbd> Namen prüfen, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>B</kbd> Adressbuch, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Q</kbd> neue Besprechung',
+                ),
+                p('<strong>Schnellbausteine</strong> (auch in Word): Text schreiben und markieren, <kbd>Alt</kbd>+<kbd>F3</kbd> und ein Kürzel vergeben. Später Kürzel tippen und <kbd>F3</kbd> drücken. Word und Outlook speichern ihre Schnellbausteine getrennt.'),
+              ],
+            },
+            {
+              id: 'tip-handbook-firefox',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Firefox mit JAWS',
+              body: [
+                list(
+                  '<kbd>Strg</kbd>+<kbd>T</kbd> neuer Tab, <kbd>Strg</kbd>+<kbd>W</kbd> Tab schließen, <kbd>Strg</kbd>+<kbd>1</kbd> bis <kbd>Strg</kbd>+<kbd>8</kbd> Tab direkt wählen, <kbd>Strg</kbd>+<kbd>9</kbd> letzter Tab',
+                  '<kbd>Strg</kbd>+<kbd>L</kbd> Adressleiste, <kbd>Alt</kbd>+<kbd>Pfeil links</kbd> zurück, <kbd>F5</kbd> neu laden',
+                  '<kbd>Strg</kbd>+<kbd>F</kbd> auf der Seite suchen, <kbd>F3</kbd> nächster Treffer; <kbd>F9</kbd> Leseansicht (wenn verfügbar)',
+                  '<kbd>Strg</kbd>+<kbd>D</kbd> Lesezeichen, <kbd>Strg</kbd>+<kbd>J</kbd> Downloads, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>P</kbd> privates Fenster',
+                  'JAWS-Schnellnavigation: <kbd>H</kbd> Überschrift, <kbd>U</kbd> nicht besuchter Link, <kbd>V</kbd> besuchter Link, <kbd>E</kbd> Eingabefeld',
+                ),
+                why('<strong>Warum:</strong> Bei Suchergebnissen springe ich mit <kbd>H</kbd> von Treffer zu Treffer, denn jeder Treffer ist eine Überschrift. Das ist viel schneller als Tab für Tab.'),
               ],
             },
           ],

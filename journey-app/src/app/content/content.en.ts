@@ -22,6 +22,7 @@ export const CONTENT_EN: SiteContent = {
           story: [
             'The first part of rehabilitation was not about computer science but about the tools that come before it: screen reader, keyboard shortcuts, audio output and braille. Without that foundation every programming language is just one more obstacle.',
             'With coaching I learned to move through documents and applications by their structure instead of listening to them line by line. My tools were Windows with the NVDA and JAWS screen readers – until I switched to the Mac in my third year.',
+            'Everything I learned there I collected in a personal handbook: shortcuts and workflows for Windows, JAWS, Word, Excel, Outlook and Firefox, sorted by application and task. An excerpt is in the tips below.',
           ],
           tipsHeading: 'Practical tips for getting started',
           tips: [
@@ -63,6 +64,91 @@ export const CONTENT_EN: SiteContent = {
                   'For the one line with the syntax error: braille',
                   'Set the punctuation level to “all” for coding, so speech reads brackets too',
                 ),
+              ],
+            },
+            {
+              id: 'tip-handbook-jaws',
+              platform: 'windows',
+              title: 'From my handbook: JAWS commands for every day',
+              body: [
+                p('The JAWS key is <kbd>Insert</kbd>. I use these commands all the time:'),
+                list(
+                  '<kbd>Insert</kbd>+<kbd>T</kbd> announce the window title, <kbd>Insert</kbd>+<kbd>B</kbd> read the whole window (a dialog, say)',
+                  '<kbd>Insert</kbd>+<kbd>F</kbd> announce the formatting at the cursor',
+                  '<kbd>Insert</kbd>+<kbd>F12</kbd> time; pressed twice quickly: date',
+                  '<kbd>Insert</kbd>+<kbd>J</kbd> JAWS window, <kbd>Insert</kbd>+<kbd>6</kbd> Settings Center, <kbd>Insert</kbd>+<kbd>1</kbd> keyboard help on/off',
+                  '<kbd>Num Minus</kbd> JAWS cursor, <kbd>Num Plus</kbd> PC cursor; <kbd>Insert</kbd>+<kbd>Num Minus</kbd> brings the JAWS cursor to the PC cursor',
+                  '<kbd>Insert</kbd>+<kbd>Space</kbd>, then <kbd>F11</kbd>: Screen Shade on/off – the screen stays dark',
+                  '<kbd>Insert</kbd>+<kbd>Space</kbd>, then <kbd>O</kbd>: text recognition (OCR); then <kbd>?</kbd> lists the OCR commands',
+                ),
+              ],
+            },
+            {
+              id: 'tip-handbook-word',
+              platform: 'windows',
+              title: 'From my handbook: Word with structure',
+              body: [
+                p('In Word I work with headings and styles instead of visible formatting – then I can move through the document with a screen reader too. The shortcuts are for German Word, as in my handbook.'),
+                list(
+                  '<kbd>Alt</kbd>+<kbd>1</kbd>, <kbd>Alt</kbd>+<kbd>2</kbd>, <kbd>Alt</kbd>+<kbd>3</kbd>: heading level 1 to 3, no need to select first (English Word: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> …)',
+                  '<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> back to Normal, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> bold, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> italic',
+                  '<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> copy and paste formatting',
+                  '<kbd>Shift</kbd>+<kbd>Enter</kbd> line break, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> page break, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> non-breaking space',
+                  'Table of contents: <kbd>Alt</kbd>, <kbd>C</kbd>, <kbd>I</kbd> (References tab in German Word); update with <kbd>F9</kbd> inside it',
+                  'With JAWS: <kbd>Alt</kbd>+<kbd>Up/Down Arrow</kbd> moves by sentence, <kbd>Ctrl</kbd>+<kbd>Up/Down Arrow</kbd> by paragraph; <kbd>F7</kbd> starts the spell check',
+                ),
+                why('<strong>Why:</strong> real headings appear in the heading list (<kbd>Insert</kbd>+<kbd>F6</kbd>) and the table of contents – bold text does not.'),
+              ],
+            },
+            {
+              id: 'tip-handbook-excel',
+              platform: 'windows',
+              title: 'From my handbook: Excel without a mouse',
+              body: [
+                list(
+                  '<kbd>Ctrl</kbd>+<kbd>Home</kbd> / <kbd>Ctrl</kbd>+<kbd>End</kbd> to the start / end of the sheet, <kbd>Ctrl</kbd>+<kbd>Arrow</kbd> to the edge of the data',
+                  '<kbd>Ctrl</kbd>+<kbd>Page Up/Down</kbd> switches worksheets',
+                  '<kbd>Shift</kbd>+<kbd>Space</kbd> whole row, <kbd>Ctrl</kbd>+<kbd>Space</kbd> whole column; <kbd>Ctrl</kbd>+<kbd>G</kbd> jumps to a range such as <code>A1:B10</code>',
+                  '<kbd>Ctrl</kbd>+<kbd>1</kbd> format cells, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd> currency, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>5</kbd> percent',
+                  '<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd> AutoSum in German Excel (<kbd>Alt</kbd>+<kbd>=</kbd> in English); <kbd>F4</kbd> makes a reference absolute while typing a formula',
+                  'Fill down / right (select first): German Excel <kbd>Ctrl</kbd>+<kbd>U</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd>, English <kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd>',
+                ),
+                p('The most important formulas (German Excel with semicolons; in English: SUM, COUNT, AVERAGE, IF):'),
+                code(`
+=SUMME(A1:D1)
+=ANZAHL(A2:A8)
+=MITTELWERT(B2:B10)
+=MAX(B2:B10)   =MIN(B2:B10)
+=WENN(B2>=50;"gut";"nachholen")`),
+              ],
+            },
+            {
+              id: 'tip-handbook-outlook',
+              platform: 'windows',
+              title: 'From my handbook: Outlook and Quick Parts',
+              body: [
+                list(
+                  '<kbd>Ctrl</kbd>+<kbd>1</kbd> mail, <kbd>Ctrl</kbd>+<kbd>2</kbd> calendar; <kbd>Ctrl</kbd>+<kbd>Y</kbd> jumps to a folder',
+                  '<kbd>Ctrl</kbd>+<kbd>N</kbd> new item, <kbd>Alt</kbd>+<kbd>S</kbd> send, <kbd>Ctrl</kbd>+<kbd>R</kbd> reply, <kbd>Ctrl</kbd>+<kbd>F</kbd> forward',
+                  '<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> move a message to a folder, <kbd>F9</kbd> send and receive',
+                  '<kbd>Ctrl</kbd>+<kbd>K</kbd> check names, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> address book, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> new meeting',
+                ),
+                p('<strong>Quick Parts / AutoText</strong> (also in Word): write and select the text, press <kbd>Alt</kbd>+<kbd>F3</kbd> and give it a short name. Later type the name and press <kbd>F3</kbd>. Word and Outlook store them separately.'),
+              ],
+            },
+            {
+              id: 'tip-handbook-firefox',
+              platform: 'windows',
+              title: 'From my handbook: Firefox with JAWS',
+              body: [
+                list(
+                  '<kbd>Ctrl</kbd>+<kbd>T</kbd> new tab, <kbd>Ctrl</kbd>+<kbd>W</kbd> close tab, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>Ctrl</kbd>+<kbd>8</kbd> pick a tab, <kbd>Ctrl</kbd>+<kbd>9</kbd> last tab',
+                  '<kbd>Ctrl</kbd>+<kbd>L</kbd> address bar, <kbd>Alt</kbd>+<kbd>Left Arrow</kbd> back, <kbd>F5</kbd> reload',
+                  '<kbd>Ctrl</kbd>+<kbd>F</kbd> find on page, <kbd>F3</kbd> next match; <kbd>F9</kbd> Reader View (where available)',
+                  '<kbd>Ctrl</kbd>+<kbd>D</kbd> bookmark, <kbd>Ctrl</kbd>+<kbd>J</kbd> downloads, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> private window',
+                  'JAWS quick keys: <kbd>H</kbd> heading, <kbd>U</kbd> unvisited link, <kbd>V</kbd> visited link, <kbd>E</kbd> edit field',
+                ),
+                why('<strong>Why:</strong> in search results I jump from hit to hit with <kbd>H</kbd>, because every hit is a heading. Much faster than tabbing.'),
               ],
             },
           ],
