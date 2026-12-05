@@ -22,6 +22,7 @@ export const CONTENT_DE: SiteContent = {
           story: [
             'Der erste Teil der Reha drehte sich nicht um Informatik, sondern um das Werkzeug davor: Screenreader, Tastenkürzel, Audioausgabe und Brailleschrift. Ohne diese Grundlage ist jede Programmiersprache nur ein weiteres Hindernis.',
             'Mit Coaching habe ich gelernt, mich über die Struktur von Dokumenten und Anwendungen zu bewegen, statt sie Zeile für Zeile anzuhören. Meine Werkzeuge waren Windows mit den Screenreadern NVDA und JAWS – bis zu meinem Umstieg auf den Mac im dritten Lehrjahr.',
+            'Alles, was ich dabei gelernt habe, habe ich in einem persönlichen Handbuch gesammelt: Tastenkürzel und Abläufe für Windows, JAWS, Word, Excel, Outlook und Firefox, nach Programm und Aufgabe geordnet. Ein Auszug daraus steht in den Tipps unten.',
           ],
           tipsHeading: 'Praxis-Tipps für den Einstieg',
           tips: [
@@ -63,6 +64,91 @@ export const CONTENT_DE: SiteContent = {
                   'Für die eine Zeile mit dem Syntaxfehler: Braille',
                   'Die Satzzeichen-Ansage für Code-Arbeit auf „alle“ stellen, damit auch die Sprache Klammern vorliest',
                 ),
+              ],
+            },
+            {
+              id: 'tip-handbook-jaws',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: JAWS-Befehle für jeden Tag',
+              body: [
+                p('Die JAWS-Taste ist <kbd>Einfg</kbd>. Diese Befehle nutze ich ständig:'),
+                list(
+                  '<kbd>Einfg</kbd>+<kbd>T</kbd> Fenstertitel ansagen, <kbd>Einfg</kbd>+<kbd>B</kbd> ganzes Fenster vorlesen (etwa einen Dialog)',
+                  '<kbd>Einfg</kbd>+<kbd>F</kbd> Formatierung an der Cursorposition ansagen',
+                  '<kbd>Einfg</kbd>+<kbd>F12</kbd> Uhrzeit, zweimal schnell gedrückt: Datum',
+                  '<kbd>Einfg</kbd>+<kbd>J</kbd> JAWS-Fenster, <kbd>Einfg</kbd>+<kbd>6</kbd> Einstellungscenter, <kbd>Einfg</kbd>+<kbd>1</kbd> Tastaturhilfe ein/aus',
+                  '<kbd>Num-Minus</kbd> JAWS-Cursor, <kbd>Num-Plus</kbd> PC-Cursor; <kbd>Einfg</kbd>+<kbd>Num-Minus</kbd> holt den JAWS-Cursor an die Position des PC-Cursors',
+                  '<kbd>Einfg</kbd>+<kbd>Leertaste</kbd>, dann <kbd>F11</kbd>: Bildschirmvorhang ein/aus – der Bildschirm bleibt dunkel',
+                  '<kbd>Einfg</kbd>+<kbd>Leertaste</kbd>, dann <kbd>O</kbd>: Texterkennung (OCR); mit <kbd>?</kbd> danach die Liste der OCR-Befehle',
+                ),
+              ],
+            },
+            {
+              id: 'tip-handbook-word',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Word mit Struktur',
+              body: [
+                p('In Word arbeite ich mit Überschriften und Formatvorlagen statt mit sichtbarer Formatierung – dann kann ich mich auch mit dem Screenreader im Dokument bewegen.'),
+                list(
+                  '<kbd>Alt</kbd>+<kbd>1</kbd>, <kbd>Alt</kbd>+<kbd>2</kbd>, <kbd>Alt</kbd>+<kbd>3</kbd>: Überschrift Ebene 1 bis 3, ohne vorher zu markieren',
+                  '<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd> zurück zum Standard, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>F</kbd> fett, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>K</kbd> kursiv',
+                  '<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>C</kbd> / <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>V</kbd> Formatierung kopieren und übertragen',
+                  '<kbd>Umschalt</kbd>+<kbd>Enter</kbd> Zeilenumbruch, <kbd>Strg</kbd>+<kbd>Enter</kbd> Seitenumbruch, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Leertaste</kbd> geschütztes Leerzeichen',
+                  'Inhaltsverzeichnis: <kbd>Alt</kbd>, <kbd>C</kbd>, <kbd>I</kbd> (Registerkarte Referenzen); aktualisieren mit <kbd>F9</kbd> im Verzeichnis',
+                  'Mit JAWS: <kbd>Alt</kbd>+<kbd>Pfeil hoch/runter</kbd> springt satzweise, <kbd>Strg</kbd>+<kbd>Pfeil hoch/runter</kbd> absatzweise; <kbd>F7</kbd> startet die Rechtschreibprüfung',
+                ),
+                why('<strong>Warum:</strong> Echte Überschriften erscheinen in der Überschriftenliste (<kbd>Einfg</kbd>+<kbd>F6</kbd>) und im Inhaltsverzeichnis – fett gesetzter Text nicht.'),
+              ],
+            },
+            {
+              id: 'tip-handbook-excel',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Excel ohne Maus',
+              body: [
+                list(
+                  '<kbd>Strg</kbd>+<kbd>Pos1</kbd> / <kbd>Strg</kbd>+<kbd>Ende</kbd> zum Anfang / Ende der Tabelle, <kbd>Strg</kbd>+<kbd>Pfeiltaste</kbd> zum Rand des Datenbereichs',
+                  '<kbd>Strg</kbd>+<kbd>Bild auf/ab</kbd> wechselt das Tabellenblatt',
+                  '<kbd>Umschalt</kbd>+<kbd>Leertaste</kbd> ganze Zeile, <kbd>Strg</kbd>+<kbd>Leertaste</kbd> ganze Spalte markieren; <kbd>Strg</kbd>+<kbd>G</kbd> springt zu einem Bereich wie <code>A1:B10</code>',
+                  '<kbd>Strg</kbd>+<kbd>1</kbd> Zellen formatieren, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>4</kbd> Währung, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>5</kbd> Prozent',
+                  '<kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>0</kbd> AutoSumme; <kbd>F4</kbd> macht beim Eingeben einer Formel den Zellbezug absolut',
+                  '<kbd>Strg</kbd>+<kbd>U</kbd> nach unten, <kbd>Strg</kbd>+<kbd>R</kbd> nach rechts ausfüllen (vorher markieren)',
+                ),
+                p('Die wichtigsten Formeln (deutsches Excel, Trennzeichen Semikolon):'),
+                code(`
+=SUMME(A1:D1)
+=ANZAHL(A2:A8)
+=MITTELWERT(B2:B10)
+=MAX(B2:B10)   =MIN(B2:B10)
+=WENN(B2>=50;"gut";"nachholen")`),
+              ],
+            },
+            {
+              id: 'tip-handbook-outlook',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Outlook und Schnellbausteine',
+              body: [
+                list(
+                  '<kbd>Strg</kbd>+<kbd>1</kbd> E-Mail, <kbd>Strg</kbd>+<kbd>2</kbd> Kalender; <kbd>Strg</kbd>+<kbd>Y</kbd> springt zu einem Ordner',
+                  '<kbd>Strg</kbd>+<kbd>N</kbd> neues Element, <kbd>Alt</kbd>+<kbd>S</kbd> senden, <kbd>Strg</kbd>+<kbd>R</kbd> antworten, <kbd>Strg</kbd>+<kbd>F</kbd> weiterleiten',
+                  '<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>V</kbd> E-Mail in einen Ordner verschieben, <kbd>F9</kbd> senden und empfangen',
+                  '<kbd>Strg</kbd>+<kbd>K</kbd> Namen prüfen, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>B</kbd> Adressbuch, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Q</kbd> neue Besprechung',
+                ),
+                p('<strong>Schnellbausteine</strong> (auch in Word): Text schreiben und markieren, <kbd>Alt</kbd>+<kbd>F3</kbd> und ein Kürzel vergeben. Später Kürzel tippen und <kbd>F3</kbd> drücken. Word und Outlook speichern ihre Schnellbausteine getrennt.'),
+              ],
+            },
+            {
+              id: 'tip-handbook-firefox',
+              platform: 'windows',
+              title: 'Aus meinem Handbuch: Firefox mit JAWS',
+              body: [
+                list(
+                  '<kbd>Strg</kbd>+<kbd>T</kbd> neuer Tab, <kbd>Strg</kbd>+<kbd>W</kbd> Tab schließen, <kbd>Strg</kbd>+<kbd>1</kbd> bis <kbd>Strg</kbd>+<kbd>8</kbd> Tab direkt wählen, <kbd>Strg</kbd>+<kbd>9</kbd> letzter Tab',
+                  '<kbd>Strg</kbd>+<kbd>L</kbd> Adressleiste, <kbd>Alt</kbd>+<kbd>Pfeil links</kbd> zurück, <kbd>F5</kbd> neu laden',
+                  '<kbd>Strg</kbd>+<kbd>F</kbd> auf der Seite suchen, <kbd>F3</kbd> nächster Treffer; <kbd>F9</kbd> Leseansicht (wenn verfügbar)',
+                  '<kbd>Strg</kbd>+<kbd>D</kbd> Lesezeichen, <kbd>Strg</kbd>+<kbd>J</kbd> Downloads, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>P</kbd> privates Fenster',
+                  'JAWS-Schnellnavigation: <kbd>H</kbd> Überschrift, <kbd>U</kbd> nicht besuchter Link, <kbd>V</kbd> besuchter Link, <kbd>E</kbd> Eingabefeld',
+                ),
+                why('<strong>Warum:</strong> Bei Suchergebnissen springe ich mit <kbd>H</kbd> von Treffer zu Treffer, denn jeder Treffer ist eine Überschrift. Das ist viel schneller als Tab für Tab.'),
               ],
             },
           ],
@@ -660,8 +746,9 @@ public class Flugzeug implements Fahrzeug {
             'Python habe ich im Selbststudium vertieft: Webanwendungen mit Flask und SQLAlchemy und erste Schritte in der Datenanalyse mit pandas. Beides liegt im Repository Python-With-Screenreader, in den Ordnern <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/FlaskTutorial">FlaskTutorial</a> und <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/data_science">data_science</a>.',
             'Mitte des dritten Lehrjahres bin ich auf einen Mac mit VoiceOver umgestiegen, seitdem ist er mein Hauptrechner. Das hieß noch einmal umlernen: andere Tastenlogik, ein anderes Terminal – und die Erfahrung, dass die Grundprinzipien von Windows übertragbar sind.',
             'Mein Abschlussprojekt war eine Raumbelegungssoftware mit REST API, ORM-Mapper, Docker und dynamischem Frontend, mit Kommunikation über Samply.beam. 2024 habe ich die Ausbildung abgeschlossen.',
+            'Für das Frontend habe ich mich in Svelte mit TypeScript eingearbeitet, das Backend lief in Rust. Die Entscheidung war bewusst: Reines JavaScript meldet viele Fehler erst im Browser, wo ich sie mit dem Screenreader mühsam suchen muss. TypeScript und Rust melden sie vorher als kurze Zeile im Terminal. Dazu das Prinzip <strong>Less Code</strong>: Svelte kommt mit wenig Boilerplate aus – weniger Zeilen zum Anhören, weniger Stellen für Bugs.',
           ],
-          tipsHeading: 'Praxis-Tipps: Rust, Java, Python, Mac, Container, Dokumentation',
+          tipsHeading: 'Praxis-Tipps: Rust, Svelte und TypeScript, Java, Python, Mac, Container, Dokumentation',
           tips: [
             {
               id: 'tip-voiceover',
@@ -735,6 +822,31 @@ cargo build; [console]::beep(800, 300)          # PowerShell`),
 cargo check --message-format short
 cargo clippy --message-format short`),
                 p('Erst wenn ein Fehler unklar ist, die ausführliche Meldung lesen – dann gezielt in eine Datei: <code>cargo check 2&gt; fehler.txt</code>.'),
+              ],
+            },
+            {
+              id: 'tip-svelte-typescript',
+              platform: 'both',
+              title: 'Svelte mit TypeScript statt reinem JavaScript',
+              body: [
+                p('Reines JavaScript ist für blinde Entwickler eine Falle: Ein Tippfehler im Feldnamen fällt erst auf, wenn die Seite im Browser falsch reagiert – und dann muss ich die Ursache in der Konsole der Entwicklerwerkzeuge suchen. Mit TypeScript und Rust sagt mir der Compiler vorher, wo es klemmt. Meine Regeln:'),
+                list(
+                  '<strong>Fehler früh vom Compiler:</strong> Typfehler kommen beim Bauen als eine Zeile mit Datei, Zeile und Spalte – nicht erst zur Laufzeit im Browser.',
+                  '<strong>Less Code:</strong> Svelte braucht kaum Boilerplate. Eine Komponente ist eine Datei mit Skript, Markup und Stil. Weniger Zeilen heißt weniger vorlesen und weniger Stellen für Bugs.',
+                  '<strong>Gleiche Typen in Rust und TypeScript:</strong> Für jede Antwort der REST API gibt es im Frontend ein <code>interface</code>, das zum <code>struct</code> im Backend passt. Ändert sich ein Feld, meldet der Compiler jede betroffene Stelle.',
+                ),
+                code(`
+// Rust (Backend)
+struct Buchung { raum: String, von: String, bis: String }
+
+// TypeScript (Frontend)
+interface Buchung { raum: string; von: string; bis: string }`),
+                p('Geprüft wird alles im Terminal – <code>svelte-check</code> meldet Typfehler und Barrierefreiheits-Warnungen (etwa ein Bild ohne <code>alt</code>) in Kurzform:'),
+                code(`
+npx svelte-check --output machine        # eine Zeile pro Meldung
+npx svelte-check --threshold error       # nur Fehler, keine Warnungen
+cargo check --message-format short       # dasselbe fürs Rust-Backend`),
+                why('<strong>Warum typsicher:</strong> Was der Compiler findet, muss ich nicht im Browser suchen. Typsicherheit spart mir als Screenreader-Nutzer die teuerste Art der Fehlersuche.'),
               ],
             },
             {
@@ -894,15 +1006,15 @@ print(df.iloc[0].to_string())    # ein Datensatz, ein Feld pro Zeile`),
     // ================================================================
     {
       id: 'dkfz',
-      when: '2024 – 2026',
+      when: '2024 – heute',
       title: 'Arbeiten am DKFZ',
-      short: 'Entwickler, Administrator und technische Leitung für Datenplattformen.',
+      short: 'Entwickler und technische Leitung in der Abteilung FIS, seit November 2026 Research Data Infrastructure Engineer bei GHGA.',
       lead:
-        'Nach der Ausbildung bin ich in der Abteilung Federated Information Systems geblieben: erst als Entwickler und Administrator, dann als technische Leitung für zwei Datenplattformen in der Krebsforschung.',
+        'Nach der Ausbildung bin ich bis Juli 2026 in der Abteilung Federated Information Systems (FIS) geblieben: erst als Entwickler und Administrator, dann als technische Leitung für zwei Datenplattformen in der Krebsforschung. Nach meiner Fokuszeit für ein eigenes Projekt (eigenes Kapitel) bin ich seit Mitte November 2026 wieder am DKFZ – neu eingestellt als Research Data Infrastructure Engineer bei GHGA.',
       sections: [
         {
           id: 'entwickler',
-          when: '2024 – 2025',
+          when: '2024 – 2025 · Federated Information Systems',
           title: 'Entwickler und Administrator',
           story: [
             'Ich habe an <a href="https://github.com/samply/secret-sync">secret-sync</a> gearbeitet, einer Rust-Komponente, die das Anwendungs- und Nutzermanagement über Authentik und Keycloak automatisiert, und den Pseudonymisierungsdienst Mainzelliste über OAuth abgesichert.',
@@ -950,7 +1062,7 @@ Host gitlab-server
         },
         {
           id: 'leitung',
-          when: '2025 – 2026',
+          when: '2025 – Juli 2026 · Federated Information Systems',
           title: 'Technische Leitung',
           story: [
             'Ich habe die technische Leitung für zwei Datenplattformen übernommen: den <a href="https://github.com/samply/itcc-federated-data-hub" lang="en">ITCC Federated Data Hub</a> für die internationale Integration pädiatrischer Krebsdaten über Klinikstandorte hinweg, mit föderierter Annahme von FHIR- und genetischen Daten, pseudonymisierter Speicherung in S3 und Apache Iceberg und Deployment auf Kubernetes. Dazu <strong>LeMeDart</strong>, ein Data Hub mit Partnern in ganz Deutschland: zentrale Datenannahme aus REDCap, Pseudonymisierung und Speicherung.',
@@ -996,6 +1108,84 @@ kubectl get events --sort-by=.lastTimestamp | tail -n 10`),
                   'Ausgaben umformen lassen, etwa eine breite Tabelle in eine Liste.',
                   'Erzeugten Code trotzdem selbst lesen und testen – die Verantwortung bleibt bei mir.',
                 ),
+              ],
+            },
+          ],
+        },
+        {
+          id: 'ghga',
+          when: 'seit November 2026 · German Human Genome-Phenome Archive',
+          title: 'Research Data Infrastructure Engineer bei GHGA',
+          story: [
+            'Kurz zu GHGA: Das <a href="https://www.ghga.de" lang="en">German Human Genome-Phenome Archive</a> ist die nationale Infrastruktur für den sicheren Austausch von Genomdaten. Das DKFZ betreibt es seit 2020 mit weiteren Einrichtungen im Programm für Forschungsdateninfrastrukturen (NFDI). GHGA ist deutscher Knoten im European Genome-Phenome Archive und in der European Genomic Data Infrastructure (GDI); seit 2025 sind die GHGA-Datenhubs auch Genomdatenzentren im Modellvorhaben genomDE.',
+            'Seit Mitte November 2026 bin ich dort neu eingestellt, als Research Data Infrastructure Engineer. Mein Bereich ist die Cloud-Infrastruktur: Deployments auf Kubernetes-Clustern in interner und kommerzieller Cloud, Infrastructure as Code mit Pulumi, Helm-Charts und FastAPI-Microservices.',
+            'Dazu kommen die Standards der Global Alliance for Genomics and Health (GA4GH): DRS (Data Repository Service), Beacon, Crypt4GH für verschlüsselte Genomdateien und LS AAI für die föderierte Anmeldung. Bei OIDC und Kubernetes knüpfe ich direkt an meine Arbeit in FIS an.',
+          ],
+          tipsHeading: 'Praxis-Tipps: Pulumi, Helm',
+          tips: [
+            {
+              id: 'tip-pulumi-preview',
+              platform: 'both',
+              title: 'Pulumi-Vorschau als Liste statt als Baum',
+              body: [
+                p('<code>pulumi preview</code> zeigt einen Baum mit Symbolen und Farben. Mit dem Screenreader höre ich lieber eine Zeile pro Ressource:'),
+                code(String.raw`
+pulumi preview --json | jq -r '.steps[] | "\(.op) \(.urn)"'   # Aktion und Ressource
+pulumi preview --diff --suppress-outputs --color never        # nur die Änderungen
+pulumi stack output --json                                    # Ausgaben als JSON`),
+                why('<strong>Warum:</strong> Vor jeder Ressource steht die Aktion – <code>create</code>, <code>update</code>, <code>delete</code>. Ein ungewolltes <code>delete</code> höre ich sofort, bevor ich <code>pulumi up</code> starte.'),
+              ],
+            },
+            {
+              id: 'tip-helm-template',
+              platform: 'both',
+              title: 'Helm-Chart prüfen, bevor es im Cluster landet',
+              body: [
+                p('Was ein Chart wirklich erzeugt, sehe ich erst nach dem Rendern. Das geht ohne Cluster und ergibt reinen Text:'),
+                code(`
+helm lint ./chart
+helm template api ./chart -f values.yaml > rendered.yaml   # alles in Ruhe lesen
+grep -n "image:" rendered.yaml                             # welche Images?`),
+                p('In <code>rendered.yaml</code> springe ich mit der Suche nach <code>kind:</code> von Ressource zu Ressource.'),
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ================================================================
+    {
+      id: 'focus',
+      when: 'August – November 2026',
+      title: 'Fokuszeit: Accessible Job Manager',
+      short: 'Eigenes Full-Stack-Projekt: eine barrierefreie Bewerbungs-Management-Plattform mit Spring Boot und Angular.',
+      lead:
+        'Zwischen meiner Zeit in der Abteilung FIS und dem Start bei GHGA habe ich mir von August bis November 2026 bewusst Zeit für ein eigenes Projekt genommen: Konzeption und Eigenentwicklung einer barrierefreien Full-Stack-Webanwendung als Bewerbungs-Management-Plattform.',
+      sections: [
+        {
+          id: 'ajm',
+          when: 'August – November 2026',
+          title: 'Accessible Job Manager',
+          story: [
+            'Den <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> habe ich mit Spring Boot (Java) im Backend und Angular im Frontend gebaut. Die Anmeldung läuft über OIDC mit Rollen. Anschreiben werden automatisch erzeugt – mit docx4j als Word-Datei und über Gotenberg als PDF. Eine Stellenanzeige liest ein lokales Sprachmodell (LLM) aus und überträgt sie in strukturierte Felder.',
+            'Dazu kommen eine mehrsprachige Oberfläche, die Anbindung an Cloud-Speicher (S3 und Azure) und ein durchgängiger Fokus auf Barrierefreiheit nach WCAG.',
+          ],
+          tipsHeading: 'Praxis-Tipp: erzeugte Dokumente',
+          tips: [
+            {
+              id: 'tip-check-documents',
+              platform: 'both',
+              title: 'Erzeugte Anschreiben im Terminal prüfen',
+              body: [
+                p('Ob ein generiertes Anschreiben stimmt, prüfe ich, ohne Word oder einen PDF-Viewer zu öffnen – als reinen Text:'),
+                code(`
+curl -s -F files=@anschreiben.docx \\
+  http://localhost:3000/forms/libreoffice/convert -o anschreiben.pdf   # Gotenberg: DOCX zu PDF
+pandoc anschreiben.docx -t plain | less       # Word-Datei als Text
+pdftotext -layout anschreiben.pdf - | less    # PDF als Text
+grep -c '$\{' <(pandoc anschreiben.docx -t plain)   # übrig gebliebene Platzhalter?`),
+                why('<strong>Warum:</strong> Ein Platzhalter, den docx4j nicht ersetzt hat, fällt im Text sofort auf – mit <code>grep</code> sogar automatisch.'),
               ],
             },
           ],

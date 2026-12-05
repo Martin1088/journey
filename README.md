@@ -12,6 +12,8 @@ published to GitHub Pages by `.github/workflows/pages.yml`.
 | Journey         | `/journey/`               | `/de/weg/`              |
 | Journey chapters| `/journey/quikstep/` …    | `/de/weg/quikstep/` …   |
 | Apprenticeship years | `/journey/apprenticeship/year-1/` … | `/de/weg/ausbildung/lehrjahr-1/` … |
+| DKFZ stations   | `/journey/dkfz/developer/`, `…/technical-lead/`, `…/ghga/` | `/de/weg/dkfz/entwickler/`, `…/technische-leitung/`, `…/ghga/` |
+| Focus time      | `/journey/focus-time/`    | `/de/weg/fokuszeit/`    |
 | Search          | `/search/`                | `/de/suche/`            |
 
 The old German journey addresses (`/journey/de/…`) and `/journey/search/`

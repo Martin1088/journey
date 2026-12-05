@@ -15,6 +15,10 @@
     "year2": "Year 2",
     "year3": "Year 3",
     "dkfz": "DKFZ",
+    "dkfzDev": "Developer (FIS)",
+    "dkfzLead": "Technical lead (FIS)",
+    "ghga": "GHGA",
+    "focus": "Focus time",
     "journeyOverview": "Overview"
   },
   "home": {
@@ -22,7 +26,7 @@
     "metaDescription": "Rehabilitation at QuikStep, apprenticeship at the DKFZ, work in cancer research – with searchable practical tips on screen readers, the Linux and Windows terminal, SQL, Rust and Kubernetes.",
     "eyebrow": "My journey",
     "title": "From rehabilitation to cancer research",
-    "lead": "I lost my sight in 2015 and started again in software development. Here I show the three most important parts of that journey – each with practical tips on how I work in the terminal with a screen reader.",
+    "lead": "I lost my sight in 2015 and started again in software development. Here I show the most important parts of that journey – each with practical tips on how I work in the terminal with a screen reader.",
     "facts": "At a glance",
     "fact1": "rehabilitation at QuikStep",
     "fact2": "qualified as IT specialist (IHK)",
@@ -42,14 +46,14 @@
   },
   "chapter": {
     "inChapter": "In this chapter",
-    "chapterOf": "Chapter {{n}} of 3",
+    "chapterOf": "Chapter {{n}} of {{total}}",
     "prev": "Previous chapter",
     "next": "Next chapter",
     "overview": "Back to the overview",
     "pager": "More chapters",
-    "sectionsHeading": "The three years",
-    "prevSection": "Previous year",
-    "nextSection": "Next year",
+    "sectionsHeading": "The stations of this chapter",
+    "prevSection": "Previous station",
+    "nextSection": "Next station",
     "chapterOverview": "Overview: {{title}}"
   },
   "toolbar": {

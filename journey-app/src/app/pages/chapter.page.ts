@@ -28,7 +28,7 @@ import { FormErrorDemo } from '../demos/form-error.demo';
             <p class="eyebrow">{{ chapter().title }} · {{ cur.when }}</p>
             <h1 id="main-heading" tabindex="-1">{{ cur.title }}</h1>
           } @else {
-            <p class="eyebrow">{{ 'chapter.chapterOf' | translate: { n: index() + 1 } }} · {{ chapter().when }}</p>
+            <p class="eyebrow">{{ 'chapter.chapterOf' | translate: { n: index() + 1, total: chapterCount } }} · {{ chapter().when }}</p>
             <h1 id="main-heading" tabindex="-1">{{ chapter().title }}</h1>
             <p class="lead" [innerHTML]="chapter().lead"></p>
           }
@@ -176,6 +176,7 @@ export class ChapterPage {
 
   protected readonly chapter = computed(() => this.langs.chapter(this.chapterId()));
   protected readonly index = computed(() => CHAPTER_ORDER.indexOf(this.chapterId()));
+  protected readonly chapterCount = CHAPTER_ORDER.length;
   /** The chapter's sections have pages of their own; the chapter page is an overview. */
   protected readonly split = computed(() => this.chapter().sections.some((s) => s.id in SECTION_PAGES));
   /** The section this page shows on its own, if any. */

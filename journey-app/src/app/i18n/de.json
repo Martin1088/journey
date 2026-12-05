@@ -15,6 +15,10 @@
     "year2": "2. Lehrjahr",
     "year3": "3. Lehrjahr",
     "dkfz": "DKFZ",
+    "dkfzDev": "Entwickler (FIS)",
+    "dkfzLead": "Technische Leitung (FIS)",
+    "ghga": "GHGA",
+    "focus": "Fokuszeit",
     "journeyOverview": "Übersicht"
   },
   "home": {
@@ -22,7 +26,7 @@
     "metaDescription": "Reha bei QuikStep, Ausbildung am DKFZ, Arbeit in der Krebsforschung – mit durchsuchbaren Praxis-Tipps für Screenreader, Linux- und Windows-Terminal, SQL, Rust und Kubernetes.",
     "eyebrow": "Mein Weg",
     "title": "Von der Reha in die Krebsforschung",
-    "lead": "Ich bin 2015 erblindet und habe in der Softwareentwicklung neu angefangen. Hier zeige ich die drei wichtigsten Abschnitte meines Weges – und zu jedem praktische Tipps, wie ich mit Screenreader im Terminal arbeite.",
+    "lead": "Ich bin 2015 erblindet und habe in der Softwareentwicklung neu angefangen. Hier zeige ich die wichtigsten Abschnitte meines Weges – und zu jedem praktische Tipps, wie ich mit Screenreader im Terminal arbeite.",
     "facts": "Auf einen Blick",
     "fact1": "Reha bei QuikStep",
     "fact2": "Abschluss Fachinformatiker (IHK)",
@@ -42,14 +46,14 @@
   },
   "chapter": {
     "inChapter": "In diesem Kapitel",
-    "chapterOf": "Kapitel {{n}} von 3",
+    "chapterOf": "Kapitel {{n}} von {{total}}",
     "prev": "Vorheriges Kapitel",
     "next": "Nächstes Kapitel",
     "overview": "Zur Übersicht",
     "pager": "Weitere Kapitel",
-    "sectionsHeading": "Die drei Lehrjahre",
-    "prevSection": "Vorheriges Lehrjahr",
-    "nextSection": "Nächstes Lehrjahr",
+    "sectionsHeading": "Die Stationen dieses Kapitels",
+    "prevSection": "Vorherige Station",
+    "nextSection": "Nächste Station",
     "chapterOverview": "Übersicht: {{title}}"
   },
   "toolbar": {

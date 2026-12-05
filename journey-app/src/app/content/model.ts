@@ -9,7 +9,7 @@
 export type Lang = 'de' | 'en';
 /** 'both' = cross-platform (works on Windows, Linux and macOS). */
 export type Platform = 'windows' | 'linux' | 'mac' | 'both';
-export type ChapterId = 'quikstep' | 'training' | 'dkfz';
+export type ChapterId = 'quikstep' | 'training' | 'dkfz' | 'focus';
 export type DemoId = 'sql-output' | 'form-errors';
 
 export type Block =
