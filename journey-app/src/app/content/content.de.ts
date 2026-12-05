@@ -660,8 +660,9 @@ public class Flugzeug implements Fahrzeug {
             'Python habe ich im Selbststudium vertieft: Webanwendungen mit Flask und SQLAlchemy und erste Schritte in der Datenanalyse mit pandas. Beides liegt im Repository Python-With-Screenreader, in den Ordnern <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/FlaskTutorial">FlaskTutorial</a> und <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/data_science">data_science</a>.',
             'Mitte des dritten Lehrjahres bin ich auf einen Mac mit VoiceOver umgestiegen, seitdem ist er mein Hauptrechner. Das hieß noch einmal umlernen: andere Tastenlogik, ein anderes Terminal – und die Erfahrung, dass die Grundprinzipien von Windows übertragbar sind.',
             'Mein Abschlussprojekt war eine Raumbelegungssoftware mit REST API, ORM-Mapper, Docker und dynamischem Frontend, mit Kommunikation über Samply.beam. 2024 habe ich die Ausbildung abgeschlossen.',
+            'Für das Frontend habe ich mich in Svelte mit TypeScript eingearbeitet, das Backend lief in Rust. Die Entscheidung war bewusst: Reines JavaScript meldet viele Fehler erst im Browser, wo ich sie mit dem Screenreader mühsam suchen muss. TypeScript und Rust melden sie vorher als kurze Zeile im Terminal. Dazu das Prinzip <strong>Less Code</strong>: Svelte kommt mit wenig Boilerplate aus – weniger Zeilen zum Anhören, weniger Stellen für Bugs.',
           ],
-          tipsHeading: 'Praxis-Tipps: Rust, Java, Python, Mac, Container, Dokumentation',
+          tipsHeading: 'Praxis-Tipps: Rust, Svelte und TypeScript, Java, Python, Mac, Container, Dokumentation',
           tips: [
             {
               id: 'tip-voiceover',
@@ -735,6 +736,31 @@ cargo build; [console]::beep(800, 300)          # PowerShell`),
 cargo check --message-format short
 cargo clippy --message-format short`),
                 p('Erst wenn ein Fehler unklar ist, die ausführliche Meldung lesen – dann gezielt in eine Datei: <code>cargo check 2&gt; fehler.txt</code>.'),
+              ],
+            },
+            {
+              id: 'tip-svelte-typescript',
+              platform: 'both',
+              title: 'Svelte mit TypeScript statt reinem JavaScript',
+              body: [
+                p('Reines JavaScript ist für blinde Entwickler eine Falle: Ein Tippfehler im Feldnamen fällt erst auf, wenn die Seite im Browser falsch reagiert – und dann muss ich die Ursache in der Konsole der Entwicklerwerkzeuge suchen. Mit TypeScript und Rust sagt mir der Compiler vorher, wo es klemmt. Meine Regeln:'),
+                list(
+                  '<strong>Fehler früh vom Compiler:</strong> Typfehler kommen beim Bauen als eine Zeile mit Datei, Zeile und Spalte – nicht erst zur Laufzeit im Browser.',
+                  '<strong>Less Code:</strong> Svelte braucht kaum Boilerplate. Eine Komponente ist eine Datei mit Skript, Markup und Stil. Weniger Zeilen heißt weniger vorlesen und weniger Stellen für Bugs.',
+                  '<strong>Gleiche Typen in Rust und TypeScript:</strong> Für jede Antwort der REST API gibt es im Frontend ein <code>interface</code>, das zum <code>struct</code> im Backend passt. Ändert sich ein Feld, meldet der Compiler jede betroffene Stelle.',
+                ),
+                code(`
+// Rust (Backend)
+struct Buchung { raum: String, von: String, bis: String }
+
+// TypeScript (Frontend)
+interface Buchung { raum: string; von: string; bis: string }`),
+                p('Geprüft wird alles im Terminal – <code>svelte-check</code> meldet Typfehler und Barrierefreiheits-Warnungen (etwa ein Bild ohne <code>alt</code>) in Kurzform:'),
+                code(`
+npx svelte-check --output machine        # eine Zeile pro Meldung
+npx svelte-check --threshold error       # nur Fehler, keine Warnungen
+cargo check --message-format short       # dasselbe fürs Rust-Backend`),
+                why('<strong>Warum typsicher:</strong> Was der Compiler findet, muss ich nicht im Browser suchen. Typsicherheit spart mir als Screenreader-Nutzer die teuerste Art der Fehlersuche.'),
               ],
             },
             {

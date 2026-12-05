@@ -660,8 +660,9 @@ public class Flugzeug implements Fahrzeug {
             'I deepened Python in self-study: web applications with Flask and SQLAlchemy, and first steps in data analysis with pandas. Both are in the repository Python-With-Screenreader, in the folders <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/FlaskTutorial">FlaskTutorial</a> and <a href="https://github.com/Martin1088/Python-With-Screenreader/tree/main/data_science">data_science</a>.',
             'In the middle of my third year I switched to a Mac with VoiceOver, and it has been my main machine since. That meant relearning once more: different key logic, a different terminal – and the experience that the principles from Windows carry over.',
             'My final project was a room booking application with a REST API, ORM mapper, Docker and a dynamic frontend, communicating via Samply.beam. I qualified in 2024.',
+            'For the frontend I learned Svelte with TypeScript; the backend ran in Rust. That was a deliberate choice: plain JavaScript reports many errors only in the browser, where I have to hunt for them with a screen reader. TypeScript and Rust report them beforehand as a short line in the terminal. Add to that the principle of <strong>less code</strong>: Svelte needs little boilerplate – fewer lines to listen to, fewer places for bugs.',
           ],
-          tipsHeading: 'Practical tips: Rust, Java, Python, Mac, containers, documentation',
+          tipsHeading: 'Practical tips: Rust, Svelte and TypeScript, Java, Python, Mac, containers, documentation',
           tips: [
             {
               id: 'tip-voiceover',
@@ -735,6 +736,31 @@ cargo build; [console]::beep(800, 300)          # PowerShell`),
 cargo check --message-format short
 cargo clippy --message-format short`),
                 p('Only read the full message when an error is unclear – and then into a file: <code>cargo check 2&gt; errors.txt</code>.'),
+              ],
+            },
+            {
+              id: 'tip-svelte-typescript',
+              platform: 'both',
+              title: 'Svelte with TypeScript instead of plain JavaScript',
+              body: [
+                p('Plain JavaScript is a trap for blind developers: a typo in a field name only shows when the page misbehaves in the browser – and then I have to hunt for the cause in the developer tools console. With TypeScript and Rust the compiler tells me beforehand where the problem is. My rules:'),
+                list(
+                  '<strong>Errors early, from the compiler:</strong> type errors come at build time as one line with file, line and column – not at runtime in the browser.',
+                  '<strong>Less code:</strong> Svelte needs hardly any boilerplate. A component is one file with script, markup and style. Fewer lines means less to listen to and fewer places for bugs.',
+                  '<strong>Same types in Rust and TypeScript:</strong> every REST API response has an <code>interface</code> in the frontend that matches the <code>struct</code> in the backend. When a field changes, the compiler reports every place affected.',
+                ),
+                code(`
+// Rust (backend)
+struct Booking { room: String, from: String, to: String }
+
+// TypeScript (frontend)
+interface Booking { room: string; from: string; to: string }`),
+                p('Everything is checked in the terminal – <code>svelte-check</code> reports type errors and accessibility warnings (such as an image without <code>alt</code>) in short form:'),
+                code(`
+npx svelte-check --output machine        # one line per message
+npx svelte-check --threshold error       # errors only, no warnings
+cargo check --message-format short       # the same for the Rust backend`),
+                why('<strong>Why type safety:</strong> whatever the compiler finds, I don’t have to hunt for in the browser. For a screen reader user, type safety saves the most expensive kind of debugging.'),
               ],
             },
             {
