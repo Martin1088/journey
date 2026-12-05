@@ -1168,24 +1168,28 @@ grep -n "image:" rendered.yaml                             # which images?`),
           when: 'August – November 2026',
           title: 'Accessible Job Manager',
           story: [
-            'I built the <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> with Spring Boot (Java) in the backend and Angular in the frontend. Login runs over OIDC with roles. Cover letters are generated automatically – as a Word file with docx4j and as a PDF via Gotenberg. A local language model (LLM) reads a job ad and turns it into structured fields.',
+            'I built the <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> with Spring Boot (Java) in the backend and Angular in the frontend. Login runs over OIDC with roles. Cover letters are generated automatically: I started with Word templates and docx4j; today they come from one central HTML template that Gotenberg renders to PDF. A local language model (LLM) reads a job ad and turns it into structured fields.',
             'On top of that: a multilingual interface, connection to cloud storage (S3 and Azure) and a consistent focus on WCAG-compliant accessibility.',
           ],
-          tipsHeading: 'Practical tip: generated documents',
+          tipsHeading: 'Practical tip: documents from one template',
           tips: [
             {
-              id: 'tip-check-documents',
+              id: 'tip-html-template',
               platform: 'both',
-              title: 'Check generated cover letters in the terminal',
+              title: 'One central HTML template instead of checking the layout',
               body: [
-                p('Whether a generated cover letter is right, I check without opening Word or a PDF viewer – as plain text:'),
+                p('I started with Word templates (DOCX) and docx4j. The problem: whether margins, spacing and fonts are right is hard to check with a screen reader. Today there is one central HTML template with print CSS; Gotenberg renders it to PDF with Chromium:'),
                 code(`
-curl -s -F files=@letter.docx \\
-  http://localhost:3000/forms/libreoffice/convert -o letter.pdf   # Gotenberg: DOCX to PDF
-pandoc letter.docx -t plain | less       # Word file as text
-pdftotext -layout letter.pdf - | less    # PDF as text
-grep -c '$\{' <(pandoc letter.docx -t plain)   # placeholders left over?`),
-                why('<strong>Why:</strong> a placeholder that docx4j did not replace stands out at once in the text – with <code>grep</code> even automatically.'),
+curl -s \\
+  -F files=@index.html \\
+  http://localhost:3000/forms/chromium/convert/html \\
+  -o letter.pdf`),
+                list(
+                  'The layout lives in exactly one place, the CSS (<code>@page</code>, margins, fonts) – every cover letter looks equally professional.',
+                  'Per application only the content changes. I check it as text: <code>pdftotext letter.pdf - | less</code>',
+                  'The template is semantic HTML with headings and paragraphs – I read it like any web page.',
+                ),
+                why('<strong>Why:</strong> I don’t need to check the layout, because there is only one place where it is made. Built cleanly once, it is right for every further document.'),
               ],
             },
           ],
