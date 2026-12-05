@@ -920,15 +920,15 @@ print(df.iloc[0].to_string())    # ein Datensatz, ein Feld pro Zeile`),
     // ================================================================
     {
       id: 'dkfz',
-      when: '2024 – 2026',
+      when: '2024 – heute',
       title: 'Arbeiten am DKFZ',
-      short: 'Entwickler, Administrator und technische Leitung für Datenplattformen.',
+      short: 'Entwickler und technische Leitung in der Abteilung FIS, seit November 2026 Research Data Infrastructure Engineer bei GHGA.',
       lead:
-        'Nach der Ausbildung bin ich in der Abteilung Federated Information Systems geblieben: erst als Entwickler und Administrator, dann als technische Leitung für zwei Datenplattformen in der Krebsforschung.',
+        'Nach der Ausbildung bin ich bis Juli 2026 in der Abteilung Federated Information Systems (FIS) geblieben: erst als Entwickler und Administrator, dann als technische Leitung für zwei Datenplattformen in der Krebsforschung. Nach meiner Fokuszeit für ein eigenes Projekt (eigenes Kapitel) bin ich seit Mitte November 2026 wieder am DKFZ – neu eingestellt als Research Data Infrastructure Engineer bei GHGA.',
       sections: [
         {
           id: 'entwickler',
-          when: '2024 – 2025',
+          when: '2024 – 2025 · Federated Information Systems',
           title: 'Entwickler und Administrator',
           story: [
             'Ich habe an <a href="https://github.com/samply/secret-sync">secret-sync</a> gearbeitet, einer Rust-Komponente, die das Anwendungs- und Nutzermanagement über Authentik und Keycloak automatisiert, und den Pseudonymisierungsdienst Mainzelliste über OAuth abgesichert.',
@@ -976,7 +976,7 @@ Host gitlab-server
         },
         {
           id: 'leitung',
-          when: '2025 – 2026',
+          when: '2025 – Juli 2026 · Federated Information Systems',
           title: 'Technische Leitung',
           story: [
             'Ich habe die technische Leitung für zwei Datenplattformen übernommen: den <a href="https://github.com/samply/itcc-federated-data-hub" lang="en">ITCC Federated Data Hub</a> für die internationale Integration pädiatrischer Krebsdaten über Klinikstandorte hinweg, mit föderierter Annahme von FHIR- und genetischen Daten, pseudonymisierter Speicherung in S3 und Apache Iceberg und Deployment auf Kubernetes. Dazu <strong>LeMeDart</strong>, ein Data Hub mit Partnern in ganz Deutschland: zentrale Datenannahme aus REDCap, Pseudonymisierung und Speicherung.',
@@ -1022,6 +1022,84 @@ kubectl get events --sort-by=.lastTimestamp | tail -n 10`),
                   'Ausgaben umformen lassen, etwa eine breite Tabelle in eine Liste.',
                   'Erzeugten Code trotzdem selbst lesen und testen – die Verantwortung bleibt bei mir.',
                 ),
+              ],
+            },
+          ],
+        },
+        {
+          id: 'ghga',
+          when: 'seit November 2026 · German Human Genome-Phenome Archive',
+          title: 'Research Data Infrastructure Engineer bei GHGA',
+          story: [
+            'Kurz zu GHGA: Das <a href="https://www.ghga.de" lang="en">German Human Genome-Phenome Archive</a> ist die nationale Infrastruktur für den sicheren Austausch von Genomdaten. Das DKFZ betreibt es seit 2020 mit weiteren Einrichtungen im Programm für Forschungsdateninfrastrukturen (NFDI). GHGA ist deutscher Knoten im European Genome-Phenome Archive und in der European Genomic Data Infrastructure (GDI); seit 2025 sind die GHGA-Datenhubs auch Genomdatenzentren im Modellvorhaben genomDE.',
+            'Seit Mitte November 2026 bin ich dort neu eingestellt, als Research Data Infrastructure Engineer. Mein Bereich ist die Cloud-Infrastruktur: Deployments auf Kubernetes-Clustern in interner und kommerzieller Cloud, Infrastructure as Code mit Pulumi, Helm-Charts und FastAPI-Microservices.',
+            'Dazu kommen die Standards der Global Alliance for Genomics and Health (GA4GH): DRS (Data Repository Service), Beacon, Crypt4GH für verschlüsselte Genomdateien und LS AAI für die föderierte Anmeldung. Bei OIDC und Kubernetes knüpfe ich direkt an meine Arbeit in FIS an.',
+          ],
+          tipsHeading: 'Praxis-Tipps: Pulumi, Helm',
+          tips: [
+            {
+              id: 'tip-pulumi-preview',
+              platform: 'both',
+              title: 'Pulumi-Vorschau als Liste statt als Baum',
+              body: [
+                p('<code>pulumi preview</code> zeigt einen Baum mit Symbolen und Farben. Mit dem Screenreader höre ich lieber eine Zeile pro Ressource:'),
+                code(String.raw`
+pulumi preview --json | jq -r '.steps[] | "\(.op) \(.urn)"'   # Aktion und Ressource
+pulumi preview --diff --suppress-outputs --color never        # nur die Änderungen
+pulumi stack output --json                                    # Ausgaben als JSON`),
+                why('<strong>Warum:</strong> Vor jeder Ressource steht die Aktion – <code>create</code>, <code>update</code>, <code>delete</code>. Ein ungewolltes <code>delete</code> höre ich sofort, bevor ich <code>pulumi up</code> starte.'),
+              ],
+            },
+            {
+              id: 'tip-helm-template',
+              platform: 'both',
+              title: 'Helm-Chart prüfen, bevor es im Cluster landet',
+              body: [
+                p('Was ein Chart wirklich erzeugt, sehe ich erst nach dem Rendern. Das geht ohne Cluster und ergibt reinen Text:'),
+                code(`
+helm lint ./chart
+helm template api ./chart -f values.yaml > rendered.yaml   # alles in Ruhe lesen
+grep -n "image:" rendered.yaml                             # welche Images?`),
+                p('In <code>rendered.yaml</code> springe ich mit der Suche nach <code>kind:</code> von Ressource zu Ressource.'),
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ================================================================
+    {
+      id: 'focus',
+      when: 'August – November 2026',
+      title: 'Fokuszeit: Accessible Job Manager',
+      short: 'Eigenes Full-Stack-Projekt: eine barrierefreie Bewerbungs-Management-Plattform mit Spring Boot und Angular.',
+      lead:
+        'Zwischen meiner Zeit in der Abteilung FIS und dem Start bei GHGA habe ich mir von August bis November 2026 bewusst Zeit für ein eigenes Projekt genommen: Konzeption und Eigenentwicklung einer barrierefreien Full-Stack-Webanwendung als Bewerbungs-Management-Plattform.',
+      sections: [
+        {
+          id: 'ajm',
+          when: 'August – November 2026',
+          title: 'Accessible Job Manager',
+          story: [
+            'Den <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> habe ich mit Spring Boot (Java) im Backend und Angular im Frontend gebaut. Die Anmeldung läuft über OIDC mit Rollen. Anschreiben werden automatisch erzeugt – mit docx4j als Word-Datei und über Gotenberg als PDF. Eine Stellenanzeige liest ein lokales Sprachmodell (LLM) aus und überträgt sie in strukturierte Felder.',
+            'Dazu kommen eine mehrsprachige Oberfläche, die Anbindung an Cloud-Speicher (S3 und Azure) und ein durchgängiger Fokus auf Barrierefreiheit nach WCAG.',
+          ],
+          tipsHeading: 'Praxis-Tipp: erzeugte Dokumente',
+          tips: [
+            {
+              id: 'tip-check-documents',
+              platform: 'both',
+              title: 'Erzeugte Anschreiben im Terminal prüfen',
+              body: [
+                p('Ob ein generiertes Anschreiben stimmt, prüfe ich, ohne Word oder einen PDF-Viewer zu öffnen – als reinen Text:'),
+                code(`
+curl -s -F files=@anschreiben.docx \\
+  http://localhost:3000/forms/libreoffice/convert -o anschreiben.pdf   # Gotenberg: DOCX zu PDF
+pandoc anschreiben.docx -t plain | less       # Word-Datei als Text
+pdftotext -layout anschreiben.pdf - | less    # PDF als Text
+grep -c '$\{' <(pandoc anschreiben.docx -t plain)   # übrig gebliebene Platzhalter?`),
+                why('<strong>Warum:</strong> Ein Platzhalter, den docx4j nicht ersetzt hat, fällt im Text sofort auf – mit <code>grep</code> sogar automatisch.'),
               ],
             },
           ],

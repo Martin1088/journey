@@ -920,15 +920,15 @@ print(df.iloc[0].to_string())    # one record, one field per line`),
     // ================================================================
     {
       id: 'dkfz',
-      when: '2024 – 2026',
+      when: '2024 – today',
       title: 'Working at the DKFZ',
-      short: 'Developer, administrator and technical lead for data platforms.',
+      short: 'Developer and technical lead in the FIS department, since November 2026 Research Data Infrastructure Engineer at GHGA.',
       lead:
-        'After the apprenticeship I stayed in the Federated Information Systems department: first as developer and administrator, then as technical lead for two data platforms in cancer research.',
+        'After the apprenticeship I stayed in the Federated Information Systems (FIS) department until July 2026: first as developer and administrator, then as technical lead for two data platforms in cancer research. After a focus time for a project of my own (a chapter of its own), I have been back at the DKFZ since mid-November 2026 – newly hired as Research Data Infrastructure Engineer at GHGA.',
       sections: [
         {
           id: 'entwickler',
-          when: '2024 – 2025',
+          when: '2024 – 2025 · Federated Information Systems',
           title: 'Developer and administrator',
           story: [
             'I worked on <a href="https://github.com/samply/secret-sync">secret-sync</a>, a Rust component that automates application and user management through Authentik and Keycloak, and secured the Mainzelliste pseudonymisation service with OAuth.',
@@ -976,7 +976,7 @@ Host gitlab-server
         },
         {
           id: 'leitung',
-          when: '2025 – 2026',
+          when: '2025 – July 2026 · Federated Information Systems',
           title: 'Technical lead',
           story: [
             'I took over as technical lead for two data platforms: the <a href="https://github.com/samply/itcc-federated-data-hub">ITCC Federated Data Hub</a> for the international integration of paediatric cancer data across clinical sites, with federated ingestion of FHIR and genetic data, pseudonymised storage in S3 and Apache Iceberg, and deployment on Kubernetes. And <strong>LeMeDart</strong>, a data hub with partners across Germany: central data intake from REDCap, pseudonymisation and storage.',
@@ -1022,6 +1022,84 @@ kubectl get events --sort-by=.lastTimestamp | tail -n 10`),
                   'Have output reshaped, for example a wide table into a list.',
                   'Still read and test generated code myself – the responsibility stays with me.',
                 ),
+              ],
+            },
+          ],
+        },
+        {
+          id: 'ghga',
+          when: 'since November 2026 · German Human Genome-Phenome Archive',
+          title: 'Research Data Infrastructure Engineer at GHGA',
+          story: [
+            'GHGA in brief: the <a href="https://www.ghga.de">German Human Genome-Phenome Archive</a> is the national infrastructure for the secure exchange of genome data. The DKFZ has run it since 2020 together with other institutions in the national programme for research data infrastructures (NFDI). GHGA is the German node in the European Genome-Phenome Archive and the European Genomic Data Infrastructure (GDI); since 2025 the GHGA data hubs have also served as genome data centres in the national sequencing programme genomDE.',
+            'Since mid-November 2026 I have been newly hired there as Research Data Infrastructure Engineer. My area is the cloud infrastructure: deployments on Kubernetes clusters in internal and commercial clouds, infrastructure as code with Pulumi, Helm charts and FastAPI microservices.',
+            'On top of that come the standards of the Global Alliance for Genomics and Health (GA4GH): DRS (Data Repository Service), Beacon, Crypt4GH for encrypted genome files and LS AAI for federated login. With OIDC and Kubernetes I build directly on my work in FIS.',
+          ],
+          tipsHeading: 'Practical tips: Pulumi, Helm',
+          tips: [
+            {
+              id: 'tip-pulumi-preview',
+              platform: 'both',
+              title: 'Pulumi preview as a list instead of a tree',
+              body: [
+                p('<code>pulumi preview</code> shows a tree with symbols and colours. With a screen reader I would rather hear one line per resource:'),
+                code(String.raw`
+pulumi preview --json | jq -r '.steps[] | "\(.op) \(.urn)"'   # action and resource
+pulumi preview --diff --suppress-outputs --color never        # changes only
+pulumi stack output --json                                    # outputs as JSON`),
+                why('<strong>Why:</strong> every resource starts with its action – <code>create</code>, <code>update</code>, <code>delete</code>. I hear an unwanted <code>delete</code> at once, before I run <code>pulumi up</code>.'),
+              ],
+            },
+            {
+              id: 'tip-helm-template',
+              platform: 'both',
+              title: 'Check a Helm chart before it reaches the cluster',
+              body: [
+                p('What a chart really produces only shows once it is rendered. That works without a cluster and gives plain text:'),
+                code(`
+helm lint ./chart
+helm template api ./chart -f values.yaml > rendered.yaml   # read it all at your own pace
+grep -n "image:" rendered.yaml                             # which images?`),
+                p('In <code>rendered.yaml</code> I jump from resource to resource by searching for <code>kind:</code>.'),
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ================================================================
+    {
+      id: 'focus',
+      when: 'August – November 2026',
+      title: 'Focus time: Accessible Job Manager',
+      short: 'A full-stack project of my own: an accessible job application management platform with Spring Boot and Angular.',
+      lead:
+        'Between my time in the FIS department and starting at GHGA, I deliberately took time from August to November 2026 for a project of my own: designing and building an accessible full-stack web application as a job application management platform.',
+      sections: [
+        {
+          id: 'ajm',
+          when: 'August – November 2026',
+          title: 'Accessible Job Manager',
+          story: [
+            'I built the <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> with Spring Boot (Java) in the backend and Angular in the frontend. Login runs over OIDC with roles. Cover letters are generated automatically – as a Word file with docx4j and as a PDF via Gotenberg. A local language model (LLM) reads a job ad and turns it into structured fields.',
+            'On top of that: a multilingual interface, connection to cloud storage (S3 and Azure) and a consistent focus on WCAG-compliant accessibility.',
+          ],
+          tipsHeading: 'Practical tip: generated documents',
+          tips: [
+            {
+              id: 'tip-check-documents',
+              platform: 'both',
+              title: 'Check generated cover letters in the terminal',
+              body: [
+                p('Whether a generated cover letter is right, I check without opening Word or a PDF viewer – as plain text:'),
+                code(`
+curl -s -F files=@letter.docx \\
+  http://localhost:3000/forms/libreoffice/convert -o letter.pdf   # Gotenberg: DOCX to PDF
+pandoc letter.docx -t plain | less       # Word file as text
+pdftotext -layout letter.pdf - | less    # PDF as text
+grep -c '$\{' <(pandoc letter.docx -t plain)   # placeholders left over?`),
+                why('<strong>Why:</strong> a placeholder that docx4j did not replace stands out at once in the text – with <code>grep</code> even automatically.'),
               ],
             },
           ],

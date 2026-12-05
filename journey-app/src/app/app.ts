@@ -4,7 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 import { Lang } from './content/model';
-import { PATHS, PageKey, link, otherLang, sectionOf } from './content/paths';
+import { CHAPTER_ORDER, PATHS, PageKey, SUB_PAGES, link, otherLang, sectionOf } from './content/paths';
 import { AnnouncerService } from './shared/announcer.service';
 import { LangService } from './shared/lang.service';
 
@@ -33,16 +33,18 @@ import { LangService } from './shared/lang.service';
                   }
                   <ul id="journey-sub" class="sub" [hidden]="!subOpen()">
                     <li><a [routerLink]="links().journey" [attr.aria-current]="page() === 'journey' ? 'page' : null">{{ 'nav.journeyOverview' | translate }}</a></li>
-                    <li><a [routerLink]="links().quikstep" [attr.aria-current]="page() === 'quikstep' ? 'page' : null">{{ 'nav.quikstep' | translate }}</a></li>
-                    <li>
-                      <a [routerLink]="links().training" [attr.aria-current]="page() === 'training' ? 'page' : null">{{ 'nav.training' | translate }}</a>
-                      <ul>
-                        @for (y of years; track y) {
-                          <li><a [routerLink]="links()[y]" [attr.aria-current]="page() === y ? 'page' : null">{{ 'nav.' + y | translate }}</a></li>
+                    @for (ch of chapters; track ch) {
+                      <li>
+                        <a [routerLink]="links()[ch]" [attr.aria-current]="page() === ch ? 'page' : null">{{ 'nav.' + ch | translate }}</a>
+                        @if (subPages[ch]; as subs) {
+                          <ul>
+                            @for (s of subs; track s) {
+                              <li><a [routerLink]="links()[s]" [attr.aria-current]="page() === s ? 'page' : null">{{ 'nav.' + s | translate }}</a></li>
+                            }
+                          </ul>
                         }
-                      </ul>
-                    </li>
-                    <li><a [routerLink]="links().dkfz" [attr.aria-current]="page() === 'dkfz' ? 'page' : null">{{ 'nav.dkfz' | translate }}</a></li>
+                      </li>
+                    }
                   </ul>
                 </li>
               } @else {
@@ -82,7 +84,8 @@ export class App {
   protected readonly page = computed<PageKey>(() => this.pageFor(this.lang(), this.currentPath()));
   protected readonly section = computed(() => sectionOf(this.page()));
   protected readonly navItems = ['work', 'journey', 'coaching', 'search'] as const;
-  protected readonly years = ['year1', 'year2', 'year3'] as const;
+  protected readonly chapters = CHAPTER_ORDER;
+  protected readonly subPages = SUB_PAGES;
   /** The submenu toggle only exists once the app runs in the browser; without it the Journey link still works. */
   protected readonly ready = signal(false);
   protected readonly subOpen = signal(false);
