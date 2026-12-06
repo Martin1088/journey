@@ -1168,28 +1168,38 @@ grep -n "image:" rendered.yaml                             # welche Images?`),
           when: 'August – November 2026',
           title: 'Accessible Job Manager',
           story: [
-            'Den <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> habe ich mit Spring Boot (Java) im Backend und Angular im Frontend gebaut. Die Anmeldung läuft über OIDC mit Rollen. Anschreiben werden automatisch erzeugt: Angefangen habe ich mit Word-Vorlagen und docx4j, heute entstehen sie aus einem zentralen HTML-Template, das Gotenberg zu einem PDF rendert. Eine Stellenanzeige liest ein lokales Sprachmodell (LLM) aus und überträgt sie in strukturierte Felder.',
+            'Den <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> habe ich mit Spring Boot (Java) im Backend und Angular im Frontend gebaut. Die Anmeldung läuft über OIDC mit Rollen. Anschreiben werden automatisch erzeugt: Angefangen habe ich mit Word-Vorlagen und docx4j, heute entstehen sie aus einem zentralen HTML-Template, das Gotenberg als professionellen Geschäftsbrief nach DIN 5008 rendert. Eine Stellenanzeige liest ein lokales Sprachmodell (LLM) aus und überträgt sie in strukturierte Felder.',
             'Dazu kommen eine mehrsprachige Oberfläche, die Anbindung an Cloud-Speicher (S3 und Azure) und ein durchgängiger Fokus auf Barrierefreiheit nach WCAG.',
           ],
-          tipsHeading: 'Praxis-Tipp: Dokumente aus einem Template',
+          tipsHeading: 'Praxis-Tipp: Geschäftsbrief nach DIN 5008',
           tips: [
             {
               id: 'tip-html-template',
               platform: 'both',
-              title: 'Ein zentrales HTML-Template statt Layout kontrollieren',
+              title: 'Professioneller Geschäftsbrief nach DIN 5008 – ohne Layout zu prüfen',
               body: [
-                p('Angefangen habe ich mit Word-Vorlagen (DOCX) und docx4j. Das Problem: Ob Ränder, Abstände und Schrift stimmen, kann ich mit dem Screenreader kaum prüfen. Heute gibt es ein zentrales HTML-Template mit CSS für den Druck; Gotenberg rendert es mit Chromium zum PDF:'),
+                p('Ein Anschreiben muss aussehen wie ein ordentlicher Geschäftsbrief: Adresse im Sichtfenster des Umschlags, gleiche Ränder, saubere Abstände. Mit Word-Vorlagen und docx4j konnte ich das mit dem Screenreader kaum kontrollieren. Heute steht die Seitengeometrie nach DIN 5008 (Form B) einmal im CSS eines zentralen HTML-Templates:'),
                 code(`
-curl -s \\
-  -F files=@index.html \\
-  http://localhost:3000/forms/chromium/convert/html \\
-  -o anschreiben.pdf`),
+@page {
+  size: A4;
+  margin: 0;
+}
+.anschrift {
+  position: absolute;
+  top: 45mm;
+  left: 20mm;
+  width: 85mm;
+  height: 45mm;
+}
+.brieftext {
+  margin: 0 20mm 0 25mm;
+}`),
                 list(
-                  'Das Layout steht genau einmal im CSS (<code>@page</code>, Ränder, Schrift) – jedes Anschreiben sieht gleich professionell aus.',
-                  'Pro Bewerbung ändert sich nur der Inhalt. Den prüfe ich als Text: <code>pdftotext anschreiben.pdf - | less</code>',
-                  'Das Template ist semantisches HTML mit Überschriften und Absätzen – ich lese es wie jede Webseite.',
+                  'Ich schreibe nur den Text. Gotenberg rendert das Template mit Chromium zum PDF – der Server garantiert die Geometrie, niemand richtet einen Adressblock von Hand aus.',
+                  'Jedes Anschreiben sieht gleich professionell aus, weil das Layout an genau einer Stelle entsteht.',
+                  'Den Inhalt prüfe ich als Text: <code>pdftotext anschreiben.pdf - | less</code>',
                 ),
-                why('<strong>Warum:</strong> Das Layout muss ich nicht kontrollieren, weil es nur eine Stelle gibt, an der es entsteht. Einmal sauber gebaut, stimmt es für jedes weitere Dokument.'),
+                why('<strong>Warum:</strong> Ich muss nicht kontrollieren, ob das Layout stimmt. Die Norm steckt im Template – einmal richtig gebaut, gilt sie für jeden Brief.'),
               ],
             },
           ],

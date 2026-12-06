@@ -1168,28 +1168,38 @@ grep -n "image:" rendered.yaml                             # which images?`),
           when: 'August – November 2026',
           title: 'Accessible Job Manager',
           story: [
-            'I built the <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> with Spring Boot (Java) in the backend and Angular in the frontend. Login runs over OIDC with roles. Cover letters are generated automatically: I started with Word templates and docx4j; today they come from one central HTML template that Gotenberg renders to PDF. A local language model (LLM) reads a job ad and turns it into structured fields.',
+            'I built the <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> with Spring Boot (Java) in the backend and Angular in the frontend. Login runs over OIDC with roles. Cover letters are generated automatically: I started with Word templates and docx4j; today they come from one central HTML template that Gotenberg renders as a professional business letter to the German DIN 5008 standard. A local language model (LLM) reads a job ad and turns it into structured fields.',
             'On top of that: a multilingual interface, connection to cloud storage (S3 and Azure) and a consistent focus on WCAG-compliant accessibility.',
           ],
-          tipsHeading: 'Practical tip: documents from one template',
+          tipsHeading: 'Practical tip: business letter to DIN 5008',
           tips: [
             {
               id: 'tip-html-template',
               platform: 'both',
-              title: 'One central HTML template instead of checking the layout',
+              title: 'A professional business letter to DIN 5008 – without checking the layout',
               body: [
-                p('I started with Word templates (DOCX) and docx4j. The problem: whether margins, spacing and fonts are right is hard to check with a screen reader. Today there is one central HTML template with print CSS; Gotenberg renders it to PDF with Chromium:'),
+                p('A cover letter has to look like a proper business letter: the address in the envelope window, consistent margins, clean spacing. With Word templates and docx4j I could hardly check that with a screen reader. Today the page geometry of the German standard DIN 5008 (form B) lives once in the CSS of one central HTML template:'),
                 code(`
-curl -s \\
-  -F files=@index.html \\
-  http://localhost:3000/forms/chromium/convert/html \\
-  -o letter.pdf`),
+@page {
+  size: A4;
+  margin: 0;
+}
+.address {
+  position: absolute;
+  top: 45mm;
+  left: 20mm;
+  width: 85mm;
+  height: 45mm;
+}
+.body-text {
+  margin: 0 20mm 0 25mm;
+}`),
                 list(
-                  'The layout lives in exactly one place, the CSS (<code>@page</code>, margins, fonts) – every cover letter looks equally professional.',
-                  'Per application only the content changes. I check it as text: <code>pdftotext letter.pdf - | less</code>',
-                  'The template is semantic HTML with headings and paragraphs – I read it like any web page.',
+                  'I only write the text. Gotenberg renders the template to PDF with Chromium – the server guarantees the geometry, nobody aligns an address block by hand.',
+                  'Every cover letter looks equally professional, because the layout is made in exactly one place.',
+                  'I check the content as text: <code>pdftotext letter.pdf - | less</code>',
                 ),
-                why('<strong>Why:</strong> I don’t need to check the layout, because there is only one place where it is made. Built cleanly once, it is right for every further document.'),
+                why('<strong>Why:</strong> I don’t need to check whether the layout is right. The standard lives in the template – built correctly once, it holds for every letter.'),
               ],
             },
           ],
