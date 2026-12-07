@@ -63,6 +63,9 @@ jobs:
       - name: Check every page with axe (WCAG 2.2 A/AA, light and dark)
         run: npm run check:a11y
 
+      - name: Write sitemap.xml and robots.txt
+        run: npm run seo
+
       - name: Add redirects for old addresses
         run: npm run redirects
 
