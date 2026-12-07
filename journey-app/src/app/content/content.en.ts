@@ -1168,24 +1168,38 @@ grep -n "image:" rendered.yaml                             # which images?`),
           when: 'August – November 2026',
           title: 'Accessible Job Manager',
           story: [
-            'I built the <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> with Spring Boot (Java) in the backend and Angular in the frontend. Login runs over OIDC with roles. Cover letters are generated automatically – as a Word file with docx4j and as a PDF via Gotenberg. A local language model (LLM) reads a job ad and turns it into structured fields.',
+            'I built the <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> with Spring Boot (Java) in the backend and Angular in the frontend. Login runs over OIDC with roles. Cover letters are generated automatically: I started with Word templates and docx4j; today they come from one central HTML template that Gotenberg renders as a professional business letter to the German DIN 5008 standard. A local language model (LLM) reads a job ad and turns it into structured fields.',
             'On top of that: a multilingual interface, connection to cloud storage (S3 and Azure) and a consistent focus on WCAG-compliant accessibility.',
           ],
-          tipsHeading: 'Practical tip: generated documents',
+          tipsHeading: 'Practical tip: business letter to DIN 5008',
           tips: [
             {
-              id: 'tip-check-documents',
+              id: 'tip-html-template',
               platform: 'both',
-              title: 'Check generated cover letters in the terminal',
+              title: 'A professional business letter to DIN 5008 – without checking the layout',
               body: [
-                p('Whether a generated cover letter is right, I check without opening Word or a PDF viewer – as plain text:'),
+                p('A cover letter has to look like a proper business letter: the address in the envelope window, consistent margins, clean spacing. With Word templates and docx4j I could hardly check that with a screen reader. Today the page geometry of the German standard DIN 5008 (form B) lives once in the CSS of one central HTML template:'),
                 code(`
-curl -s -F files=@letter.docx \\
-  http://localhost:3000/forms/libreoffice/convert -o letter.pdf   # Gotenberg: DOCX to PDF
-pandoc letter.docx -t plain | less       # Word file as text
-pdftotext -layout letter.pdf - | less    # PDF as text
-grep -c '$\{' <(pandoc letter.docx -t plain)   # placeholders left over?`),
-                why('<strong>Why:</strong> a placeholder that docx4j did not replace stands out at once in the text – with <code>grep</code> even automatically.'),
+@page {
+  size: A4;
+  margin: 0;
+}
+.address {
+  position: absolute;
+  top: 45mm;
+  left: 20mm;
+  width: 85mm;
+  height: 45mm;
+}
+.body-text {
+  margin: 0 20mm 0 25mm;
+}`),
+                list(
+                  'I only write the text. Gotenberg renders the template to PDF with Chromium – the server guarantees the geometry, nobody aligns an address block by hand.',
+                  'Every cover letter looks equally professional, because the layout is made in exactly one place.',
+                  'I check the content as text: <code>pdftotext letter.pdf - | less</code>',
+                ),
+                why('<strong>Why:</strong> I don’t need to check whether the layout is right. The standard lives in the template – built correctly once, it holds for every letter.'),
               ],
             },
           ],

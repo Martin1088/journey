@@ -1168,24 +1168,38 @@ grep -n "image:" rendered.yaml                             # welche Images?`),
           when: 'August – November 2026',
           title: 'Accessible Job Manager',
           story: [
-            'Den <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> habe ich mit Spring Boot (Java) im Backend und Angular im Frontend gebaut. Die Anmeldung läuft über OIDC mit Rollen. Anschreiben werden automatisch erzeugt – mit docx4j als Word-Datei und über Gotenberg als PDF. Eine Stellenanzeige liest ein lokales Sprachmodell (LLM) aus und überträgt sie in strukturierte Felder.',
+            'Den <a href="https://github.com/Martin1088/accessible-job-manager">Accessible Job Manager</a> habe ich mit Spring Boot (Java) im Backend und Angular im Frontend gebaut. Die Anmeldung läuft über OIDC mit Rollen. Anschreiben werden automatisch erzeugt: Angefangen habe ich mit Word-Vorlagen und docx4j, heute entstehen sie aus einem zentralen HTML-Template, das Gotenberg als professionellen Geschäftsbrief nach DIN 5008 rendert. Eine Stellenanzeige liest ein lokales Sprachmodell (LLM) aus und überträgt sie in strukturierte Felder.',
             'Dazu kommen eine mehrsprachige Oberfläche, die Anbindung an Cloud-Speicher (S3 und Azure) und ein durchgängiger Fokus auf Barrierefreiheit nach WCAG.',
           ],
-          tipsHeading: 'Praxis-Tipp: erzeugte Dokumente',
+          tipsHeading: 'Praxis-Tipp: Geschäftsbrief nach DIN 5008',
           tips: [
             {
-              id: 'tip-check-documents',
+              id: 'tip-html-template',
               platform: 'both',
-              title: 'Erzeugte Anschreiben im Terminal prüfen',
+              title: 'Professioneller Geschäftsbrief nach DIN 5008 – ohne Layout zu prüfen',
               body: [
-                p('Ob ein generiertes Anschreiben stimmt, prüfe ich, ohne Word oder einen PDF-Viewer zu öffnen – als reinen Text:'),
+                p('Ein Anschreiben muss aussehen wie ein ordentlicher Geschäftsbrief: Adresse im Sichtfenster des Umschlags, gleiche Ränder, saubere Abstände. Mit Word-Vorlagen und docx4j konnte ich das mit dem Screenreader kaum kontrollieren. Heute steht die Seitengeometrie nach DIN 5008 (Form B) einmal im CSS eines zentralen HTML-Templates:'),
                 code(`
-curl -s -F files=@anschreiben.docx \\
-  http://localhost:3000/forms/libreoffice/convert -o anschreiben.pdf   # Gotenberg: DOCX zu PDF
-pandoc anschreiben.docx -t plain | less       # Word-Datei als Text
-pdftotext -layout anschreiben.pdf - | less    # PDF als Text
-grep -c '$\{' <(pandoc anschreiben.docx -t plain)   # übrig gebliebene Platzhalter?`),
-                why('<strong>Warum:</strong> Ein Platzhalter, den docx4j nicht ersetzt hat, fällt im Text sofort auf – mit <code>grep</code> sogar automatisch.'),
+@page {
+  size: A4;
+  margin: 0;
+}
+.anschrift {
+  position: absolute;
+  top: 45mm;
+  left: 20mm;
+  width: 85mm;
+  height: 45mm;
+}
+.brieftext {
+  margin: 0 20mm 0 25mm;
+}`),
+                list(
+                  'Ich schreibe nur den Text. Gotenberg rendert das Template mit Chromium zum PDF – der Server garantiert die Geometrie, niemand richtet einen Adressblock von Hand aus.',
+                  'Jedes Anschreiben sieht gleich professionell aus, weil das Layout an genau einer Stelle entsteht.',
+                  'Den Inhalt prüfe ich als Text: <code>pdftotext anschreiben.pdf - | less</code>',
+                ),
+                why('<strong>Warum:</strong> Ich muss nicht kontrollieren, ob das Layout stimmt. Die Norm steckt im Template – einmal richtig gebaut, gilt sie für jeden Brief.'),
               ],
             },
           ],
