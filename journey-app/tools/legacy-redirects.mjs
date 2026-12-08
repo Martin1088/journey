@@ -3,8 +3,10 @@
 //
 // The journey pages used to be a separate app under /journey/ with German
 // under /journey/de/…; the whole site is one app now, German under /de/.
+// After the move to the root of martin1088.github.io, the old /journey/… addresses
+// of the project site forward as well (see below).
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..', 'dist', 'journey-app', 'browser');
@@ -22,8 +24,8 @@ const REDIRECTS = {
 const html = await readFile(join(ROOT, 'index.html'), 'utf8');
 const base = html.match(/<base href="([^"]*)"/)?.[1] ?? '/';
 
-for (const [from, to] of Object.entries(REDIRECTS)) {
-  const target = `${base}${to}/`;
+async function redirect(from, to) {
+  const target = `${base}${to ? to + '/' : ''}`;
   const lang = to.startsWith('de') ? 'de' : 'en';
   const text = lang === 'de' ? 'Diese Seite ist umgezogen:' : 'This page has moved:';
   const page = `<!doctype html>
@@ -46,4 +48,31 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'index.html'), page);
   console.log(`/${from}/ → ${target}`);
+}
+
+// Every page as it exists now (path relative to the base href, '' = start page).
+async function pages(dir, rel = '') {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) out.push(...(await pages(join(dir, entry.name), rel ? `${rel}/${entry.name}` : entry.name)));
+    else if (entry.name === 'index.html') out.push(rel);
+  }
+  return out;
+}
+const existing = new Set(await pages(ROOT));
+
+// As a project site the old addresses above sit under the base href. After the move to the
+// root they are covered, with the /journey/ prefix of the project site, by the loop below.
+if (base !== '/') for (const [from, to] of Object.entries(REDIRECTS)) await redirect(from, to);
+
+// Until December 2026 the site was a project site under https://martin1088.github.io/journey/.
+// Once it is served from the root of the host, every old address /journey/<page>/ forwards to
+// /<page>/ – unless the new site has a page of its own there (the English journey pages live
+// under /journey/ too). Redirect targets go straight to the final page, without a second hop.
+if (base === '/') {
+  for (const page of [...existing, ...Object.keys(REDIRECTS)]) {
+    const from = page ? `journey/${page}` : 'journey';
+    if (existing.has(from)) continue;
+    await redirect(from, REDIRECTS[page] ?? page);
+  }
 }

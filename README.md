@@ -1,6 +1,7 @@
 # Martin Jurk – website
 
-Live: https://martin1088.github.io/journey/
+Live: https://martin1088.github.io/journey/ – moving to https://martin1088.github.io/
+(this repository gets renamed to `Martin1088.github.io`, steps in [UMZUG.md](UMZUG.md)).
 
 One Angular 22 app for the whole site, prerendered to static HTML and
 published to GitHub Pages by `.github/workflows/pages.yml`.
@@ -55,6 +56,7 @@ npx ng build              # prerendered output in dist/journey-app/browser
 npm run lint:a11y         # angular-eslint incl. template accessibility rules
 npm run check:a11y        # axe (WCAG 2.2 A/AA) on every built page, light and dark,
                           # plus interactive states; also fails on console errors
+npm run seo               # sitemap.xml (and robots.txt at the root of a host) into dist
 npm run redirects         # write the redirect pages for old addresses into dist
 ```
 

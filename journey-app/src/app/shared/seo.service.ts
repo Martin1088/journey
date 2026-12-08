@@ -2,6 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Lang } from '../content/model';
 import { PATHS, PageKey } from '../content/paths';
+import { personLd } from '../content/person';
 
 /**
  * Public URL of the site, used for canonical and hreflang links.
@@ -10,7 +11,7 @@ import { PATHS, PageKey } from '../content/paths';
  * repository name or a custom domain; the fallback is for local builds.
  */
 declare const SITE_URL: string | undefined;
-const SITE = (typeof SITE_URL === 'string' && SITE_URL ? SITE_URL : 'https://martin1088.github.io/journey/').replace(/\/?$/, '/');
+const SITE = (typeof SITE_URL === 'string' && SITE_URL ? SITE_URL : 'https://martin1088.github.io/').replace(/\/?$/, '/');
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -29,6 +30,25 @@ export class SeoService {
     this.setLink('canonical', this.url(lang, page));
     this.setLink('alternate', this.url('de', page), 'de');
     this.setLink('alternate', this.url('en', page), 'en');
+    this.setLink('alternate', this.url('en', page), 'x-default');
+    this.setJsonLd(page === 'work' ? personLd(lang, this.url(lang, page)) : null);
+  }
+
+  /** One JSON-LD block in the head; null removes it. `<` is escaped so the JSON cannot end the script element. */
+  private setJsonLd(data: object | null): void {
+    const head = this.document.head;
+    let el = head.querySelector<HTMLScriptElement>('script#ld-json');
+    if (!data) {
+      el?.remove();
+      return;
+    }
+    if (!el) {
+      el = this.document.createElement('script');
+      el.id = 'ld-json';
+      el.type = 'application/ld+json';
+      head.appendChild(el);
+    }
+    el.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
   }
 
   private url(lang: Lang, page: PageKey): string {
